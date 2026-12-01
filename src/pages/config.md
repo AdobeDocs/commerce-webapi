@@ -161,6 +161,7 @@
         - [Company roles](/rest/saas-integrations/company-roles/index.md)
         - [Custom email](/rest/saas-integrations/custom-email/index.md)
         - [Custom regions](/rest/saas-integrations/custom-regions/index.md)
+        - [Customer wish lists](/rest/saas-integrations/customer-wishlists/index.md)
         - [Gift card accounts](/rest/saas-integrations/gift-card-accounts/index.md)
         - [Login as Customer](/rest/saas-integrations/login-as-customer/index.md)
         - [Order management](/rest/saas-integrations/order-management/index.md)
