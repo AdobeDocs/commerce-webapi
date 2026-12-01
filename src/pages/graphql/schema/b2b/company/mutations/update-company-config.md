@@ -18,6 +18,8 @@ The `updateCompanyConfig` mutation updates configuration settings for the curren
 
 Disabling the address book also disables the custom shipping address setting, even if `custom_shipping_address_enabled` is set to `true` in the same request.
 
+To apply these settings when a company is created, use the `config` input of the [`createCompany` mutation](create.md#create-a-company-with-address-book-settings).
+
 This mutation requires a valid [customer authentication token](../../../customer/mutations/generate-token.md) for a company admin or a company user assigned a role with the `Magento_CompanyStorefrontCompatibility::manage_config` (**Manage Company Configuration**) permission.
 
 ## Syntax
