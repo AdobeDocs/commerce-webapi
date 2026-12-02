@@ -124,7 +124,7 @@ Wrap the list of items in a `nominations` object.
 |---|---|---|---|
 | `nominations.items` | array | The nominations to set or clear. Accepts 1 to 100 items. | Yes |
 | `nominations.items[].item_id` | int | The ID of a visible item in the cart. | Yes |
-| `nominations.items[].source_code` | string | The code of the inventory source to nominate. Send `null` or an empty string to clear the nomination. | Yes |
+| `nominations.items[].source_code` | string | The code of the inventory source to nominate. To clear the existing nomination, omit this field or send `null` or an empty string. | No |
 
 Commerce validates that every `item_id` belongs to the cart before it writes anything. If any item is not in the cart, the request fails with a `404` response and no nominations change.
 
