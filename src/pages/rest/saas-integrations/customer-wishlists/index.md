@@ -48,6 +48,8 @@ Commerce omits a field from the REST response when its value is `null`.
 
 `GET /V1/customers/:customerId/wishlists` returns the customer's wish lists, ordered by `wishlist_id`. The default wish list, which is the customer's oldest, is first. A customer without wish lists returns an empty array.
 
+When [multiple wish lists](https://experienceleague.adobe.com/en/docs/commerce-admin/config/customers/wishlist#general-options) are disabled for the website, the endpoint returns only the default wish list, even if the customer has other wish lists. The following examples assume that multiple wish lists are enabled.
+
 **Response (200):**
 
 ```json
@@ -206,4 +208,4 @@ The wish list endpoints do not check stock or return prices, images, or the SKU 
 | `400` | The request includes filters | `Filtering wish list items isn't supported. Remove "searchCriteria[filterGroups]" and try again.` |
 | `400` | The request includes sort orders | `Sorting wish list items isn't supported. Remove "searchCriteria[sortOrders]" and try again.` |
 | `404` | The customer does not exist, or belongs to another website | `No such entity with customerId = <customerId>` |
-| `404` | The wish list does not exist, belongs to another customer, or is not the default wish list while multiple wish lists are disabled | `No such entity with wishlistId = <wishlistId>` |
+| `404` | The wish list does not exist, belongs to another customer, or is not the default wish list while [multiple wish lists](https://experienceleague.adobe.com/en/docs/commerce-admin/config/customers/wishlist#general-options) are disabled | `No such entity with wishlistId = <wishlistId>` |
