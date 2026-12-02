@@ -9,7 +9,7 @@ description: The unsubscribeProductAlertStockById mutation cancels one of the lo
 
 The `unsubscribeProductAlertStockById` mutation cancels one of the logged-in customer's stock availability alert subscriptions. After cancelling, the customer no longer receives an email notification when the product comes back in stock.
 
-Use the [`customerProductAlertStockSubscriptions` query](../queries/customer-product-alert-stock-subscriptions.md) to retrieve the `uid` of the subscription. The `uid` is an opaque value that changes between requests. Always use a `uid` from a recent response.
+Use the [`customerProductAlertStockSubscriptions` query](../queries/customer-product-alert-stock-subscriptions.md) to retrieve the `uid` of the subscription. The `uid` is an opaque value that stays the same for the lifetime of the subscription, unless the deployment encryption key is rotated. After a key rotation, previously retrieved `uid` values are no longer valid, so retrieve the subscriptions again.
 
 Unlike the [`unsubscribeProductAlertStock` mutation](unsubscribe-product-alert-stock.md), which identifies the product by SKU, this mutation can also cancel subscriptions to products that are no longer available on the storefront, such as disabled products.
 
@@ -53,7 +53,7 @@ The following example cancels one of the logged-in customer's stock alert subscr
 ```graphql
 mutation {
   unsubscribeProductAlertStockById(
-    subscriptionUid: "MDozOnNkeERKZDJqRmdMSWM4WGhBSDh0dWRIMWc5Lzdkb2h2SzhERXdFMHdnTkFEdlhHTmxmME1ETk9QTk13NnNmRHk3QT09"
+    subscriptionUid: "cd70985ae74d982ef6aba8f577f0e2358f9c476691b77307875d915f716b9877"
   ) {
     success
     message

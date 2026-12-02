@@ -11,7 +11,7 @@ The `customerProductAlertStockSubscriptions` query returns the logged-in custome
 
 Each subscription returns the exact SKU the customer subscribed to. For configurable products, a variant SKU identifies a variant-level subscription. The query does not return other product information. Use the Catalog Service [`products` query](../../catalog-service/queries/products.md) to retrieve product details, such as name, image, and price, by SKU.
 
-Use the subscription `uid` with the [`unsubscribeProductAlertStockById` mutation](../mutations/unsubscribe-product-alert-stock-by-id.md) to cancel a single subscription. The `uid` is an opaque value that changes between requests. Always use a `uid` from a recent response.
+Use the subscription `uid` with the [`unsubscribeProductAlertStockById` mutation](../mutations/unsubscribe-product-alert-stock-by-id.md) to cancel a single subscription. The `uid` is an opaque value that stays the same for the lifetime of the subscription, unless the deployment encryption key is rotated. After a key rotation, previously retrieved `uid` values are no longer valid, so retrieve the subscriptions again.
 
 This query requires a valid [customer authentication token](../../customer/mutations/generate-token.md).
 
@@ -35,7 +35,7 @@ This query requires a valid [customer authentication token](../../customer/mutat
 | Attribute | Data type | Description |
 | --- | --- | --- |
 | `currentPage` | Int | Specifies which page of results to return. The default value is `1`. |
-| `pageSize` | Int | Specifies the maximum number of results to return at once. The default value is `20`. |
+| `pageSize` | Int | Specifies the maximum number of results to return at once. The default value is `20`. The value must be from `1` to `100`. |
 
 ## Output attributes
 
@@ -95,13 +95,13 @@ The following example returns the first page of the logged-in customer's stock a
       },
       "items": [
         {
-          "uid": "MDozOnNkeERKZDJqRmdMSWM4WGhBSDh0dWRIMWc5Lzdkb2h2SzhERXdFMHdnTkFEdlhHTmxmME1ETk9QTk13NnNmRHk3QT09",
+          "uid": "cd70985ae74d982ef6aba8f577f0e2358f9c476691b77307875d915f716b9877",
           "sku": "MH01-XS-Black",
           "status": "ACTIVE",
           "subscribed_at": "2026-11-24 13:44:29"
         },
         {
-          "uid": "MDozOmk5bXBKTXRSR3JWb09jWkxoZllwSUR0dXJPNXI0eHoyWjR1M0ZETXg3VzlDa0cwVVJXV0RLT0QwL0lYY2RhNTkwQT09",
+          "uid": "1d44fa24fc7f48a7050b425dc0d0d9e148a95b15da7e31016d67bfb13e7b735b",
           "sku": "ADB111",
           "status": "ACTIVE",
           "subscribed_at": "2026-11-20 09:12:05"
@@ -119,6 +119,7 @@ The following example returns the first page of the logged-in customer's stock a
 | `Customer is not logged in.` | The request does not include a valid customer authentication token. |
 | `currentPage value must be greater than 0.` | The `currentPage` value is less than `1`. |
 | `pageSize value must be greater than 0.` | The `pageSize` value is less than `1`. |
+| `pageSize value must be less than or equal to 100.` | The `pageSize` value is greater than `100`. |
 
 ## Related topics
 
