@@ -131,7 +131,7 @@ If `address_book_enabled` is `false`, the custom shipping address setting is als
 
 Like the rest of the `createCompany` mutation, the `config` input does not require a customer token or company permission. The company and its configuration are saved together. If the configuration cannot be saved, the company and the company administrator account are not created. To change the configuration of an existing company, use the [`updateCompanyConfig` mutation](update-company-config.md).
 
-The `config` input is disabled by default. To enable it, go to **Stores** > Settings > **Configuration** > **Customers** > **Company Configuration** > **General** and set **Allow Company Configuration on Storefront Registration** to **Yes**. This field appears only when **Allow Company Registration from the Storefront** is set to **Yes**. If the `config` input is not enabled, requests that include it fail before the company is created.
+The `config` input is disabled by default. To enable it, go to **Stores** > **Configuration** > **Customers** > **Company Configuration** > **General** and set **Allow Company Configuration on Storefront Registration** to **Yes**. This field appears only when **Allow Company Registration from the Storefront** is set to **Yes**. If the `config` input is not enabled, requests that include it fail before the company is created.
 
 To check whether the `config` input is enabled for a store, query the `allow_config_update_on_company_registration` field of the [`storeConfig` query](../../../store/queries/store-config.md#query-a-stores-company-registration-configuration).
 
