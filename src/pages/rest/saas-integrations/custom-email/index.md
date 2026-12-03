@@ -22,6 +22,7 @@ The `V1/custom-email/send` endpoint allows **third-party systems**, such as inte
 -  **Recipient email** – The target email address for this request.
 -  **Variables** – (Optional) Custom defined key-value pairs to inject into the template, such as `customer_name` or `order_id`.
 -  **Reply-To email** – (Optional) Email address to set as the `Reply-To` header so that recipient replies are routed to a specific mailbox instead of the template sender.
+-  **CC and BCC emails** – (Optional) Additional recipients who receive a copy of the email.
 
 <InlineAlert variant="info" slots="text" />
 
@@ -50,6 +51,14 @@ The following section explains how to send transactional emails on demand using 
 
 -  **replyToEmail** (string, optional) – Email address to use for the `Reply-To` header of the outgoing email. When set, replies from the recipient are directed to this address instead of the template sender. Must be a valid email format and no longer than 255 characters. If provided, it must not be an empty string. Omit the field (or pass `null`) to use the template sender.
 
+-  **ccEmails** (array of strings, optional) – Email addresses that receive a copy of the email. CC recipients are visible to other recipients.
+
+-  **bccEmails** (array of strings, optional) – Email addresses that receive a blind copy of the email. BCC recipients are not visible to other recipients.
+
+<InlineAlert variant="info" slots="text" />
+
+A request can include a maximum of 10 addresses in total across `recipientEmail`, `ccEmails`, and `bccEmails`. Requests that exceed this limit receive an HTTP 400 error.
+
 ### Example request
 
 ```json
@@ -61,13 +70,19 @@ The following section explains how to send transactional emails on demand using 
     "customer_name": "John",
     "order_id": "100000123",
     "delivery_date": "Feb 15"
-  }
+  },
+  "ccEmails": ["orders@example.com"],
+  "bccEmails": ["archive@example.com"]
 }
 ```
 
 ### Success response (HTTP 200)
 
-The API returns HTTP 200 on successful send. The `reply_to_email` field is only present in the response when a `replyToEmail` value was supplied in the request.
+The API returns HTTP 200 on successful send. The following fields are present in the response only when the corresponding value is supplied in the request:
+
+-  `reply_to_email` – Included when the request contains a `replyToEmail` value.
+-  `cc_emails` – Included when the request contains a non-empty `ccEmails` array.
+-  `bcc_emails` – Included when the request contains a non-empty `bccEmails` array.
 
 ```json
 {
@@ -75,6 +90,8 @@ The API returns HTTP 200 on successful send. The `reply_to_email` field is only 
   "reference_id": "a1b2c3d4e5f6-1707571800",
   "recipient_email": "john@example.com",
   "reply_to_email": "support@example.com",
+  "cc_emails": ["orders@example.com"],
+  "bcc_emails": ["archive@example.com"],
   "template_id": 5,
   "template_code": "order_update_notification"
 }
@@ -92,6 +109,11 @@ The API returns HTTP 200 on successful send. The `reply_to_email` field is only 
    -  `"message": "replyToEmail must not be empty when provided."` – `replyToEmail` was supplied as an empty string
    -  `"message": "Invalid replyToEmail format."` – invalid or malformed `replyToEmail` address
    -  `"message": "replyToEmail must not exceed 255 characters."` – `replyToEmail` exceeds the 255-character limit
+   -  `"message": "The total number of recipients (recipientEmail, ccEmails and bccEmails) must not exceed 10."` – the request contains more than 10 addresses in total
+   -  `"message": "ccEmails[0] must be a non-empty email address."` – an entry in `ccEmails` or `bccEmails` is empty or not a string
+   -  `"message": "Invalid email format in ccEmails[0]."` – an entry in `ccEmails` or `bccEmails` is invalid or malformed
+   -  `"message": "ccEmails[0] must not exceed 255 characters."` – an entry in `ccEmails` or `bccEmails` exceeds the 255-character limit
+   -  `"message": "ccEmails[0] duplicates another recipient."` – an entry in `ccEmails` or `bccEmails` repeats an address that is already used in the request
 
 -  **HTTP 404 – Template not found**
 
