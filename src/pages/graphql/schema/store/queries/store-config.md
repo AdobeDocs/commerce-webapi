@@ -259,6 +259,38 @@ The `share_customer_accounts_scope` field returns `0` when customer accounts are
 }
 ```
 
+### Query a store's company registration configuration
+
+<Fragment src="/_includes/saas-only.md"/>
+
+The following query returns the values of the **Allow Company Registration from the Storefront** and **Allow Company Configuration on Storefront Registration** fields. These fields are accessible in the admin under **Stores** > Settings > **Configuration** > **Customers** > **Company Configuration** > **General**.
+
+The `allow_config_update_on_company_registration` field returns `true` only when company functionality is enabled, **Allow Company Registration from the Storefront** is set to **Yes**, and **Allow Company Configuration on Storefront Registration** is set to **Yes**. When it returns `true`, the [`createCompany` mutation](../../b2b/company/mutations/create.md#create-a-company-with-address-book-settings) accepts the optional `config` input. Storefronts can use this field to show or hide company configuration fields on the company registration form.
+
+**Request:**
+
+```graphql
+{
+    storeConfig {
+        allow_company_registration
+        allow_config_update_on_company_registration
+    }
+}
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "storeConfig": {
+      "allow_company_registration": true,
+      "allow_config_update_on_company_registration": true
+    }
+  }
+}
+```
+
 ### Query a store's access token expiration configuration
 
 The following query returns the value of the **Stores** > Settings > **Configuration** > **Services** > **OAuth** > **Access Token Expiration** > **Customer Token Lifetime (hours)** field.
