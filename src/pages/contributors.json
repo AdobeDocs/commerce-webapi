@@ -1,7 +1,7 @@
 {
-  "total": 646,
+  "total": 648,
   "offset": 0,
-  "limit": 646,
+  "limit": 648,
   "data": [
     {
       "page": "/",
@@ -546,8 +546,8 @@
     {
       "page": "/config",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/16409901?v=4",
         "https://avatars.githubusercontent.com/u/98363870?v=4",
+        "https://avatars.githubusercontent.com/u/16409901?v=4",
         "https://avatars.githubusercontent.com/u/11652541?v=4",
         "https://avatars.githubusercontent.com/u/108055538?v=4",
         "https://avatars.githubusercontent.com/u/71978509?v=4",
@@ -555,7 +555,7 @@
         "https://avatars.githubusercontent.com/u/12731225?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "10/26/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/get-started/",
@@ -5518,11 +5518,11 @@
     {
       "page": "/rest/saas-integrations/",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/16409901?v=4",
         "https://avatars.githubusercontent.com/u/98363870?v=4",
+        "https://avatars.githubusercontent.com/u/16409901?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "10/26/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/rest/saas-integrations/cart-custom-price/",
@@ -5554,7 +5554,7 @@
         "https://avatars.githubusercontent.com/u/98363870?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "11/5/2026"
+      "lastUpdated": "12/1/2026"
     },
     {
       "page": "/rest/saas-integrations/custom-regions/",
@@ -5565,12 +5565,22 @@
       "lastUpdated": "11/5/2026"
     },
     {
+      "page": "/rest/saas-integrations/customer-wishlists/",
+      "avatars": [],
+      "lastUpdated": "12/2/2026"
+    },
+    {
       "page": "/rest/saas-integrations/gift-card-accounts/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/12731225?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
       "lastUpdated": "11/5/2026"
+    },
+    {
+      "page": "/rest/saas-integrations/inventory-source-nomination/",
+      "avatars": [],
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/rest/saas-integrations/login-as-customer/",
