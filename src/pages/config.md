@@ -162,6 +162,7 @@
         - [Custom email](/rest/saas-integrations/custom-email/index.md)
         - [Custom regions](/rest/saas-integrations/custom-regions/index.md)
         - [Gift card accounts](/rest/saas-integrations/gift-card-accounts/index.md)
+        - [Inventory source nomination](/rest/saas-integrations/inventory-source-nomination/index.md)
         - [Login as Customer](/rest/saas-integrations/login-as-customer/index.md)
         - [Order management](/rest/saas-integrations/order-management/index.md)
         - [S3 uploads](/rest/saas-integrations/s3-uploads/index.md)
