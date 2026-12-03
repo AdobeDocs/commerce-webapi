@@ -1343,13 +1343,14 @@
     {
       "page": "/graphql/schema/b2b/company/mutations/create",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/98363870?v=4",
         "https://avatars.githubusercontent.com/u/12731225?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/11652541?v=4",
         "https://avatars.githubusercontent.com/u/13662379?v=4",
         "https://avatars.githubusercontent.com/u/1667889?v=4"
       ],
-      "lastUpdated": "11/5/2026"
+      "lastUpdated": "12/2/2026"
     },
     {
       "page": "/graphql/schema/b2b/company/mutations/create-address",
@@ -1474,7 +1475,7 @@
         "https://avatars.githubusercontent.com/u/11652541?v=4",
         "https://avatars.githubusercontent.com/u/108055538?v=4"
       ],
-      "lastUpdated": "11/5/2026"
+      "lastUpdated": "12/1/2026"
     },
     {
       "page": "/graphql/schema/b2b/company/mutations/update-role",
@@ -4279,7 +4280,7 @@
         "https://avatars.githubusercontent.com/u/16324697?v=4",
         "https://avatars.githubusercontent.com/u/1092519?v=4"
       ],
-      "lastUpdated": "11/5/2026"
+      "lastUpdated": "12/1/2026"
     },
     {
       "page": "/graphql/schema/storefront-services/",
