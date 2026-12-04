@@ -2,8 +2,54 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Mon Nov 30 12:21:40 2026
+updated: Fri Dec 4 15:06:00 2026
 entries:
+- description: Added CC and BCC options to [custom email](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/)
+    triggering in Adobe Commerce as a Cloud service.
+  versions: ''
+  type: major-update
+  date: '2026-12-03'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/658
+  merge_commit: ad67e190f6c4c7d507bff9a8d1a8060a38a82678
+  contributor: jhadobe
+  labels:
+  - major-update
+  - hold for release
+- description: Added the optional `config` input to the [`createCompany` mutation](https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/company/mutations/create#create-a-company-with-address-book-settings)
+    to apply company address book settings during storefront registration.
+  versions: ''
+  type: major-update
+  date: '2026-12-03'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/661
+  merge_commit: a6ad8ad1c96b852c900dbf9a05b40337a97165dc
+  contributor: jhadobe
+  labels:
+  - major-update
+  - hold for release
+- description: Added [Inventory source nomination](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/inventory-source-nomination),
+    which describes nominated inventory source REST endpoints in Adobe Commerce as
+    a Cloud Service.
+  versions: ''
+  type: new-topic
+  date: '2026-12-03'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/659
+  merge_commit: cc44f4cd2e0e19e87605e13d883b4ac51f21db15
+  contributor: jhadobe
+  labels:
+  - new-topic
+  - hold for release
+- description: Added [Customer wish lists](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-wishlists),
+    which describes the admin REST endpoints to retrieve a customer's wish lists in
+    Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: new-topic
+  date: '2026-12-03'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/660
+  merge_commit: 04063c7708d4e93719e7a6b7f71eac634c5b26dc
+  contributor: jhadobe
+  labels:
+  - new-topic
+  - hold for release
 - description: Updated the [REST](https://developer.adobe.com/commerce/webapi/reference/rest/saas)
     and [GraphQL](https://developer.adobe.com/commerce/webapi/reference/graphql/saas/)
     schemas for Adobe Commerce as a Cloud Service.
