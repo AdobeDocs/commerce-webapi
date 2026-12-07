@@ -648,6 +648,193 @@ The following example uses the `search` filter to return orders matching a term 
 }
 ```
 
+### List the customer's order-edit chains
+
+<Fragment src="/_includes/saas-only.md"/>
+
+When an order is edited, Commerce creates a new order from it, and the original order and every order edited from it form an order-edit chain. The `order_chains` field lists the order-edit chains of the logged-in customer in a single request. An order that was never edited is a chain with one order.
+
+<InlineAlert variant="info" slots="text" />
+
+To enable this feature, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+The `order_chains` field has the following behavior:
+
+* **Scope** - Only chains in the current store view are returned. Use the `Store` header to select the store view.
+* **Sort order** - Chains with the most recent activity are listed first.
+* **Pagination** - `pageSize` defaults to `20` and accepts values from `1` to `100`. `currentPage` defaults to `1`.
+
+Each chain contains the following fields:
+
+| Field | Description |
+| --- | --- |
+| `anchor_number` | The order number of the original order. You can use this value in the `original_number` filter of the `orders` field to return every order in the chain. |
+| `order_count` | The number of orders in the chain. |
+| `order_numbers` | The order numbers in the chain, oldest first. |
+| `totals` | Sales totals, such as the grand total, subtotal, tax, and amounts invoiced, refunded, and canceled, aggregated across every order in the chain. Returns `null` if the orders in the chain use more than one currency. |
+| `items` | The line items of the chain, consolidated across every order. See the following `items` details. |
+
+The `items` field returns one line for each product and price in the chain. Commerce applies the following rules when it consolidates items:
+
+* **Products** - Configurable and bundle products are returned as the parent product. For a configurable product, the SKU is the SKU of the selected variant.
+* **Prices** - If the price of a product changed between the original order and an edit, the product appears on two lines, one for each price.
+* **Quantities** - `quantity_ordered` is the quantity that the customer effectively ordered. Units that moved to a newer order when the order was edited are counted once. `quantity_invoiced`, `quantity_shipped`, and `quantity_refunded` are totals across every order in the chain.
+* **Removed products** - A product that an edit removed, and that was never invoiced, shipped, or refunded, is not returned.
+
+The following example returns the first two order-edit chains of the logged-in customer, including totals and consolidated items. Order `000000062` was edited once, which created order `000000062-1`.
+
+**Request:**
+
+```graphql
+{
+  customer {
+    order_chains(pageSize: 2, currentPage: 1) {
+      total_count
+      page_info {
+        page_size
+        current_page
+        total_pages
+      }
+      items {
+        anchor_number
+        order_count
+        order_numbers
+        totals {
+          order_count
+          grand_total {
+            value
+            currency
+          }
+        }
+        items {
+          product_sku
+          product_name
+          product_sale_price {
+            value
+            currency
+          }
+          quantity_ordered
+          quantity_invoiced
+          quantity_shipped
+          quantity_refunded
+        }
+      }
+    }
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "customer": {
+      "order_chains": {
+        "total_count": 3,
+        "page_info": {
+          "page_size": 2,
+          "current_page": 1,
+          "total_pages": 2
+        },
+        "items": [
+          {
+            "anchor_number": "000000063",
+            "order_count": 1,
+            "order_numbers": [
+              "000000063"
+            ],
+            "totals": {
+              "order_count": 1,
+              "grand_total": {
+                "value": 64,
+                "currency": "USD"
+              }
+            },
+            "items": [
+              {
+                "product_sku": "ADB121",
+                "product_name": "Life at Adobe sticker",
+                "product_sale_price": {
+                  "value": 1,
+                  "currency": "USD"
+                },
+                "quantity_ordered": 4,
+                "quantity_invoiced": 2,
+                "quantity_shipped": 0,
+                "quantity_refunded": 0
+              },
+              {
+                "product_sku": "ADB123",
+                "product_name": "Adobe journal: Mid-size",
+                "product_sale_price": {
+                  "value": 15,
+                  "currency": "USD"
+                },
+                "quantity_ordered": 2,
+                "quantity_invoiced": 1,
+                "quantity_shipped": 0,
+                "quantity_refunded": 0
+              }
+            ]
+          },
+          {
+            "anchor_number": "000000062",
+            "order_count": 2,
+            "order_numbers": [
+              "000000062",
+              "000000062-1"
+            ],
+            "totals": {
+              "order_count": 2,
+              "grand_total": {
+                "value": 316.6,
+                "currency": "USD"
+              }
+            },
+            "items": [
+              {
+                "product_sku": "ADB114",
+                "product_name": "Adobe sticker",
+                "product_sale_price": {
+                  "value": 1,
+                  "currency": "USD"
+                },
+                "quantity_ordered": 2,
+                "quantity_invoiced": 1,
+                "quantity_shipped": 0,
+                "quantity_refunded": 0
+              },
+              {
+                "product_sku": "ADB127",
+                "product_name": "Adobe pattern hoodie",
+                "product_sale_price": {
+                  "value": 68,
+                  "currency": "USD"
+                },
+                "quantity_ordered": 4,
+                "quantity_invoiced": 1,
+                "quantity_shipped": 0,
+                "quantity_refunded": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+The `order_chains` field returns the following errors:
+
+| Error | Description |
+| --- | --- |
+| `"order_chains" is not enabled.` | The feature is not enabled for your project. |
+| `The current customer isn't authorized.` | The request does not include a valid customer token. |
+| `pageSize value must be between 1 and 100.` | The `pageSize` value is out of range. |
+| `currentPage value must be greater than 0.` | The `currentPage` value is less than `1`. |
+
 ### Retrieve the store credit history
 
 The following example returns the store credit history for the logged-in user.

@@ -38,10 +38,11 @@ Uploading files is a multi-step process, as shown in the following diagram:
 
 Use the `POST V1/media/initiate-upload` endpoint to start the file upload process by generating a presigned URL for uploading a file to an Amazon S3 bucket. This endpoint requires the file name (`key`) and media resource type (`media_resource_type`) as input parameters. The `key` value cannot contain slashes.
 
-The REST endpoint is an admin or backend API, which requires the `Magento_S3PresignedUploadRest::manage_media` ACL resource, that allows you to upload catalog media. The following media resource types are supported:
+The REST endpoint is an admin or backend API, which requires the `Magento_S3PresignedUploadRest::manage_media` ACL resource, that allows you to upload catalog media and email attachments. The following media resource types are supported:
 
 * `CATEGORY_IMAGE` — a category image.
 * `PRODUCT_FILE_ATTRIBUTE` — a product custom attribute of input type file.
+* `CUSTOM_EMAIL_ATTACHMENT` — a file to attach to an email sent with the [custom email API](../custom-email/index.md). Only PDF files are supported.
 
 <InlineAlert variant="info" slots="text" />
 
@@ -128,6 +129,8 @@ curl --request POST \
 
 Your Adobe Commerce instance must define the target attribute. Assign the returned key, filename only, to the attribute when you create or update it. Do not include the URL or path.
 
+For `CUSTOM_EMAIL_ATTACHMENT`, you do not assign the key to an attribute. Instead, see [Attach a file to an email](#attach-a-file-to-an-email).
+
 ### Add an image to a category
 
 For `CATEGORY_IMAGE`, assign the returned key to the category `image` attribute when you create the category:
@@ -170,3 +173,22 @@ For `PRODUCT_FILE_ATTRIBUTE`, assign the returned key to the product's file attr
   }
 }
 ```
+
+## Attach a file to an email
+
+For `CUSTOM_EMAIL_ATTACHMENT`, send the key returned from `finish-upload` in the `attachments` array of the [`POST /V1/custom-email/send`](../custom-email/index.md#attach-files-to-an-email) request. Use the optional `filename` field to set the file name shown to the recipient:
+
+```json
+{
+  "templateId": 5,
+  "recipientEmail": "john@example.com",
+  "attachments": [
+    {
+      "key": "return-label_6f1c2a9b8d7e4f3a2b1c0d9e.pdf",
+      "filename": "return-label.pdf"
+    }
+  ]
+}
+```
+
+The integration must also have access to the `Magento_CustomEmailSend::send_custom_email` resource to send the email.
