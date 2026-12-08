@@ -23,6 +23,7 @@ The `V1/custom-email/send` endpoint allows **third-party systems**, such as inte
 -  **Variables** – (Optional) Custom defined key-value pairs to inject into the template, such as `customer_name` or `order_id`.
 -  **Reply-To email** – (Optional) Email address to set as the `Reply-To` header so that recipient replies are routed to a specific mailbox instead of the template sender.
 -  **CC and BCC emails** – (Optional) Additional recipients who receive a copy of the email.
+-  **Attachments** – (Optional) Files to attach to the email, such as a PDF return label. Upload the files beforehand with the [presigned upload endpoints](../s3-uploads/index.md). See [Attach files to an email](#attach-files-to-an-email).
 
 <InlineAlert variant="info" slots="text" />
 
@@ -55,6 +56,11 @@ The following section explains how to send transactional emails on demand using 
 
 -  **bccEmails** (array of strings, optional) – Email addresses that receive a blind copy of the email. BCC recipients are not visible to other recipients.
 
+-  **attachments** (array of objects, optional) – Files uploaded beforehand with the media resource type `CUSTOM_EMAIL_ATTACHMENT`. Each object contains the following fields:
+
+   -  **key** (string, required) – The `key` returned by `initiate-upload` and confirmed by `finish-upload`, sent exactly as returned. The key uses the format `<name>_<24 hexadecimal characters>.<extension>`.
+   -  **filename** (string, optional) – The file name shown to the recipient. Defaults to the name of the uploaded file. See [Attachment rules](#attachment-rules) for the naming requirements.
+
 <InlineAlert variant="info" slots="text" />
 
 A request can include a maximum of 10 addresses in total across `recipientEmail`, `ccEmails`, and `bccEmails`. Requests that exceed this limit receive an HTTP 400 error.
@@ -72,13 +78,19 @@ A request can include a maximum of 10 addresses in total across `recipientEmail`
     "delivery_date": "Feb 15"
   },
   "ccEmails": ["orders@example.com"],
-  "bccEmails": ["archive@example.com"]
+  "bccEmails": ["archive@example.com"],
+  "attachments": [
+    {
+      "key": "return-label_6f1c2a9b8d7e4f3a2b1c0d9e.pdf",
+      "filename": "return-label.pdf"
+    }
+  ]
 }
 ```
 
 ### Success response (HTTP 200)
 
-The API returns HTTP 200 on successful send. The following fields are present in the response only when the corresponding value is supplied in the request:
+The API returns HTTP 200 on successful send. The response does not include attachment details. The following fields are present in the response only when the corresponding value is supplied in the request:
 
 -  `reply_to_email` – Included when the request contains a `replyToEmail` value.
 -  `cc_emails` – Included when the request contains a non-empty `ccEmails` array.
@@ -103,21 +115,79 @@ The API returns HTTP 200 on successful send. The following fields are present in
 
    The integration must supply a valid `templateId` and `recipientEmail` for each request.
 
-   -  `"message": "Invalid recipient email format"` – invalid or malformed recipient address
-   -  `"message": "Recipient email is required."` – missing or empty `recipientEmail`
-   -  `"message": "Template ID must be a positive integer."` – missing, zero, or invalid `templateId`
-   -  `"message": "replyToEmail must not be empty when provided."` – `replyToEmail` was supplied as an empty string
-   -  `"message": "Invalid replyToEmail format."` – invalid or malformed `replyToEmail` address
-   -  `"message": "replyToEmail must not exceed 255 characters."` – `replyToEmail` exceeds the 255-character limit
-   -  `"message": "The total number of recipients (recipientEmail, ccEmails and bccEmails) must not exceed 10."` – the request contains more than 10 addresses in total
-   -  `"message": "ccEmails[0] must be a non-empty email address."` – an entry in `ccEmails` or `bccEmails` is empty or not a string
-   -  `"message": "Invalid email format in ccEmails[0]."` – an entry in `ccEmails` or `bccEmails` is invalid or malformed
-   -  `"message": "ccEmails[0] must not exceed 255 characters."` – an entry in `ccEmails` or `bccEmails` exceeds the 255-character limit
-   -  `"message": "ccEmails[0] duplicates another recipient."` – an entry in `ccEmails` or `bccEmails` repeats an address that is already used in the request
+   | Message | Cause |
+   |---|---|
+   | `Invalid recipient email format` | Invalid or malformed recipient address |
+   | `Recipient email is required.` | Missing or empty `recipientEmail` |
+   | `Template ID must be a positive integer.` | Missing, zero, or invalid `templateId` |
+   | `replyToEmail must not be empty when provided.` | `replyToEmail` was supplied as an empty string |
+   | `Invalid replyToEmail format.` | Invalid or malformed `replyToEmail` address |
+   | `replyToEmail must not exceed 255 characters.` | `replyToEmail` exceeds the 255-character limit |
+   | `The total number of recipients (recipientEmail, ccEmails and bccEmails) must not exceed 10.` | The request contains more than 10 addresses in total |
+   | `ccEmails[0] must be a non-empty email address.` | An entry in `ccEmails` or `bccEmails` is empty or not a string |
+   | `Invalid email format in ccEmails[0].` | An entry in `ccEmails` or `bccEmails` is invalid or malformed |
+   | `ccEmails[0] must not exceed 255 characters.` | An entry in `ccEmails` or `bccEmails` exceeds the 255-character limit |
+   | `ccEmails[0] duplicates another recipient.` | An entry in `ccEmails` or `bccEmails` repeats an address that is already used in the request |
+   | `attachments must be an array of attachment objects.` | `attachments` was sent as a string, number, or boolean |
+   | `attachments must not contain more than 1 item(s).` | The request contains more attachments than allowed |
+   | `attachments must not exceed 10485760 bytes in total.` | The combined size of the attachments exceeds 10 MB |
+   | `attachments[0].key is required.` | An attachment does not include a `key` |
+   | `attachments[0].key is invalid. Use the key returned by initiate-upload.` | The `key` does not match the format returned by `initiate-upload` |
+   | `attachments[0].key is duplicated.` | The same `key` appears more than once in the request |
+   | `attachments[0] file type "txt" is not allowed. Allowed types: pdf.` | The file extension is not an allowed type |
+   | `attachments[0].key was not found. Upload the file with media resource type CUSTOM_EMAIL_ATTACHMENT and call finish-upload first.` | The file was not uploaded with the `CUSTOM_EMAIL_ATTACHMENT` type, or the upload was not finished |
+   | `attachments[0].filename must not exceed 255 bytes.` | The `filename` is too long |
+   | `attachments[0].filename contains invalid characters.` | The `filename` contains control characters, line separators, `/`, or `\` |
+   | `attachments[0].filename must have a name and a .pdf extension.` | The `filename` does not have a name or does not use the same extension as the `key` |
+   | `attachments[0] content does not match its file type.` | The file content does not match its extension |
+   | `attachments[0] could not be read. Please retry.` | A temporary storage error occurred |
 
 -  **HTTP 404 – Template not found**
 
    Example: `"message": "Email template with ID \"999\" does not exist."`
+
+## Attach files to an email
+
+The `attachments` field lets you send files with an email, such as a PDF return label generated by an App Builder application. You upload each file to Amazon S3 first, and then reference it by its key in the send request. The send endpoint does not accept file content directly.
+
+The integration must have access to both of the following resources:
+
+-  **Send Custom Email via API** (`Magento_CustomEmailSend::send_custom_email`) – to send the email.
+-  **Manage Presigned Media Uploads** (`Magento_S3PresignedUploadRest::manage_media`) – to call the presigned upload endpoints.
+
+To send an email with an attachment:
+
+1. Call `POST /V1/media/initiate-upload` or `POST /V1/media/initiate-upload-with-checksum`, and set `media_resource_type` to `CUSTOM_EMAIL_ATTACHMENT`.
+
+   ```json
+   {
+     "key": "return-label.pdf",
+     "media_resource_type": "CUSTOM_EMAIL_ATTACHMENT"
+   }
+   ```
+
+   The response includes the presigned `upload_url` and the `key` of the stored file.
+
+1. Upload the file to the presigned URL with an HTTP `PUT` request.
+
+1. Call `POST /V1/media/finish-upload` with the returned `key` and the same `media_resource_type`.
+
+   If the response returns `File scan is not complete yet. Please retry finishUpload shortly.`, wait and retry this step before you send the email.
+
+1. Call `POST /V1/custom-email/send` and add the `key` to the `attachments` array, with an optional `filename` to show to the recipient.
+
+See [Upload files to Amazon S3](../s3-uploads/index.md) for details about the upload steps.
+
+### Attachment rules
+
+Commerce validates attachments before it loads the email template. If any attachment is invalid, the request fails with an HTTP 400 error and no email is sent.
+
+-  **File types** – Only PDF files are supported. Commerce checks that the file content matches the file type and does not rely on the extension alone.
+-  **Number of files** – A request can include one attachment.
+-  **Total size** – Attachments cannot exceed 10 MB (10,485,760 bytes) in total. The per-file size limit of `finish-upload` also applies.
+-  **Location** – Commerce reads attachments only from files uploaded with the `CUSTOM_EMAIL_ATTACHMENT` media resource type. A key cannot reference any other media file.
+-  **File names** – The `filename` value is trimmed and must have the same extension as the `key`. It cannot exceed 255 bytes (UTF-8) and cannot contain control or invisible formatting characters, line separators, `/`, or `\`. If you omit `filename`, Commerce uses the original upload name without the unique suffix. For example, the file with the key `Return Label_6f1c2a9b8d7e4f3a2b1c0d9e.pdf` is attached as `Return Label.pdf`.
+-  **Reuse** – You can send the same key in more than one request. Commerce does not delete uploaded files after it sends the email.
 
 ## Manage custom email templates
 
