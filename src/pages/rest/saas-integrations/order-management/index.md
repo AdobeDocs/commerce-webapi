@@ -291,6 +291,7 @@ Cancelling selected items differs from cancelling the whole order in the followi
 *  **Payments** - Commerce does not void or refund payments, or create credit memos.
 *  **Webhooks and events** - Commerce does not trigger whole-order cancellation webhooks or events. Standard order save events still occur.
 *  **Pricing** - Commerce does not reprice items, recalculate tax, re-evaluate promotions or free shipping, or recalculate shipping rates. Canceled amounts use the original price, tax, and discount allocations of each item.
+   *  If you need to recalculate totals for the remaining items, for example when an order no longer qualifies for a promotion or free shipping, you can [edit the order](#edit-orders) to create a new order with recalculated totals.
 *  **Order state** - Cancelling every remaining item does not always cancel the order. If invoiced or shipped quantities remain, the order keeps its current lifecycle state, such as `processing` or `complete`.
 
 Commerce adds a comment to the order history that lists the canceled items.

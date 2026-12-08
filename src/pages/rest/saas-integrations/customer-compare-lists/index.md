@@ -126,7 +126,7 @@ Comparisons by guests are not recorded.
 
 #### Enable recently compared products
 
-Recording recently compared products requires enabling reports. In the Admin, go to **Stores** > **General** > **Reports** > **General Options** and check the following settings:
+Recording recently compared products requires enabling reports. In the Admin, go to **Stores** > **Configuration** > **General** > **Reports** > **General Options** and check the following settings:
 
 1. Set **Enable Reports** to **Yes**.
 

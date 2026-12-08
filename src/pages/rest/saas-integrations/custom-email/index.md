@@ -115,30 +115,32 @@ The API returns HTTP 200 on successful send. The response does not include attac
 
    The integration must supply a valid `templateId` and `recipientEmail` for each request.
 
-   -  `"message": "Invalid recipient email format"` – invalid or malformed recipient address
-   -  `"message": "Recipient email is required."` – missing or empty `recipientEmail`
-   -  `"message": "Template ID must be a positive integer."` – missing, zero, or invalid `templateId`
-   -  `"message": "replyToEmail must not be empty when provided."` – `replyToEmail` was supplied as an empty string
-   -  `"message": "Invalid replyToEmail format."` – invalid or malformed `replyToEmail` address
-   -  `"message": "replyToEmail must not exceed 255 characters."` – `replyToEmail` exceeds the 255-character limit
-   -  `"message": "The total number of recipients (recipientEmail, ccEmails and bccEmails) must not exceed 10."` – the request contains more than 10 addresses in total
-   -  `"message": "ccEmails[0] must be a non-empty email address."` – an entry in `ccEmails` or `bccEmails` is empty or not a string
-   -  `"message": "Invalid email format in ccEmails[0]."` – an entry in `ccEmails` or `bccEmails` is invalid or malformed
-   -  `"message": "ccEmails[0] must not exceed 255 characters."` – an entry in `ccEmails` or `bccEmails` exceeds the 255-character limit
-   -  `"message": "ccEmails[0] duplicates another recipient."` – an entry in `ccEmails` or `bccEmails` repeats an address that is already used in the request
-   -  `"message": "attachments must be an array of attachment objects."` – `attachments` was sent as a string, number, or boolean
-   -  `"message": "attachments must not contain more than 1 item(s)."` – the request contains more attachments than allowed
-   -  `"message": "attachments must not exceed 10485760 bytes in total."` – the combined size of the attachments exceeds 10 MB
-   -  `"message": "attachments[0].key is required."` – an attachment does not include a `key`
-   -  `"message": "attachments[0].key is invalid. Use the key returned by initiate-upload."` – the `key` does not match the format returned by `initiate-upload`
-   -  `"message": "attachments[0].key is duplicated."` – the same `key` appears more than once in the request
-   -  `"message": "attachments[0] file type \"txt\" is not allowed. Allowed types: pdf."` – the file extension is not an allowed type
-   -  `"message": "attachments[0].key was not found. Upload the file with media resource type CUSTOM_EMAIL_ATTACHMENT and call finish-upload first."` – the file was not uploaded with the `CUSTOM_EMAIL_ATTACHMENT` type, or the upload was not finished
-   -  `"message": "attachments[0].filename must not exceed 255 bytes."` – the `filename` is too long
-   -  `"message": "attachments[0].filename contains invalid characters."` – the `filename` contains control characters, line separators, `/`, or `\`
-   -  `"message": "attachments[0].filename must have a name and a .pdf extension."` – the `filename` does not have a name or does not use the same extension as the `key`
-   -  `"message": "attachments[0] content does not match its file type."` – the file content does not match its extension
-   -  `"message": "attachments[0] could not be read. Please retry."` – a temporary storage error occurred
+   | Message | Cause |
+   |---|---|
+   | `Invalid recipient email format` | Invalid or malformed recipient address |
+   | `Recipient email is required.` | Missing or empty `recipientEmail` |
+   | `Template ID must be a positive integer.` | Missing, zero, or invalid `templateId` |
+   | `replyToEmail must not be empty when provided.` | `replyToEmail` was supplied as an empty string |
+   | `Invalid replyToEmail format.` | Invalid or malformed `replyToEmail` address |
+   | `replyToEmail must not exceed 255 characters.` | `replyToEmail` exceeds the 255-character limit |
+   | `The total number of recipients (recipientEmail, ccEmails and bccEmails) must not exceed 10.` | The request contains more than 10 addresses in total |
+   | `ccEmails[0] must be a non-empty email address.` | An entry in `ccEmails` or `bccEmails` is empty or not a string |
+   | `Invalid email format in ccEmails[0].` | An entry in `ccEmails` or `bccEmails` is invalid or malformed |
+   | `ccEmails[0] must not exceed 255 characters.` | An entry in `ccEmails` or `bccEmails` exceeds the 255-character limit |
+   | `ccEmails[0] duplicates another recipient.` | An entry in `ccEmails` or `bccEmails` repeats an address that is already used in the request |
+   | `attachments must be an array of attachment objects.` | `attachments` was sent as a string, number, or boolean |
+   | `attachments must not contain more than 1 item(s).` | The request contains more attachments than allowed |
+   | `attachments must not exceed 10485760 bytes in total.` | The combined size of the attachments exceeds 10 MB |
+   | `attachments[0].key is required.` | An attachment does not include a `key` |
+   | `attachments[0].key is invalid. Use the key returned by initiate-upload.` | The `key` does not match the format returned by `initiate-upload` |
+   | `attachments[0].key is duplicated.` | The same `key` appears more than once in the request |
+   | `attachments[0] file type "txt" is not allowed. Allowed types: pdf.` | The file extension is not an allowed type |
+   | `attachments[0].key was not found. Upload the file with media resource type CUSTOM_EMAIL_ATTACHMENT and call finish-upload first.` | The file was not uploaded with the `CUSTOM_EMAIL_ATTACHMENT` type, or the upload was not finished |
+   | `attachments[0].filename must not exceed 255 bytes.` | The `filename` is too long |
+   | `attachments[0].filename contains invalid characters.` | The `filename` contains control characters, line separators, `/`, or `\` |
+   | `attachments[0].filename must have a name and a .pdf extension.` | The `filename` does not have a name or does not use the same extension as the `key` |
+   | `attachments[0] content does not match its file type.` | The file content does not match its extension |
+   | `attachments[0] could not be read. Please retry.` | A temporary storage error occurred |
 
 -  **HTTP 404 – Template not found**
 
@@ -151,7 +153,7 @@ The `attachments` field lets you send files with an email, such as a PDF return 
 The integration must have access to both of the following resources:
 
 -  **Send Custom Email via API** (`Magento_CustomEmailSend::send_custom_email`) – to send the email.
--  `Magento_S3PresignedUploadRest::manage_media` – to call the presigned upload endpoints.
+-  **Manage Presigned Media Uploads** (`Magento_S3PresignedUploadRest::manage_media`) – to call the presigned upload endpoints.
 
 To send an email with an attachment:
 
