@@ -70,3 +70,41 @@ The `guestOrder` reference provides detailed information about the types and fie
   }
 }
 ```
+
+## Order status code
+
+<Fragment src="/_includes/graphql/order-status-code.md"/>
+
+The following example returns both `status` and `status_code` for a guest order.
+
+**Request:**
+
+```graphql
+{
+  guestOrder(
+    input: {
+      number: "000000001",
+      email: "test@example.com",
+      lastname: "User"
+    }
+  ) {
+    number
+    status
+    status_code
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "guestOrder": {
+      "number": "000000001",
+      "status": "On Hold",
+      "status_code": "holded"
+    }
+  }
+}
+```
