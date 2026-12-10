@@ -12,7 +12,7 @@ The `subscribeProductAlertStock` mutation subscribes the logged-in customer to a
 
 This mutation requires a valid [customer authentication token](../../customer/mutations/generate-token.md).
 
-Stock alerts must be enabled for the store (**Stores** > Settings > **Configuration** > **Catalog** > **Catalog** > **Product Alerts** > **Allow Alert When Product Comes Back in Stock**). If they are disabled, the mutation returns an error and no subscription is created. Customers can still check and cancel their existing subscriptions.
+Stock alerts must be enabled for the store (**Stores** > **Configuration** > **Catalog** > **Catalog** > **Product Alerts** > **Allow Alert When Product Comes Back in Stock**). If they are disabled, the mutation returns an error and no subscription is created. Customers can still check and cancel their existing subscriptions.
 
 ## Syntax
 
