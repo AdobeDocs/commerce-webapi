@@ -7,7 +7,7 @@ description: The unsubscribeProductAlertStockById mutation cancels one of the lo
 
 <Fragment src="/_includes/scp-mutation.md" />
 
-The `unsubscribeProductAlertStockById` mutation cancels one of the logged-in customer's stock availability alert subscriptions. After cancelling, the customer no longer receives an email notification when the product comes back in stock.
+The `unsubscribeProductAlertStockById` mutation cancels a logged-in customer's stock availability alert subscription. After cancelling, the customer no longer receives an email notification when the product comes back in stock.
 
 Use the [`customerProductAlertStockSubscriptions` query](../queries/customer-product-alert-stock-subscriptions.md) to retrieve the `uid` of the subscription. The `uid` is an opaque value that stays the same for the lifetime of the subscription, unless the deployment encryption key is rotated. After a key rotation, previously retrieved `uid` values are no longer valid, so retrieve the subscriptions again.
 
