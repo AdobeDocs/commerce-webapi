@@ -8,4 +8,4 @@ The `status_code` field is part of the [Storefront Compatibility Package](https:
 |---|---|---|
 | `status_code` | String | The status code of the order |
 
-While `status` returns the localized display label for the order status (such as `On Hold` or `Complete`), `status_code` returns the raw status identifier (such as `holded`, `complete`, or a custom status code).
+While `status` returns the localized display label for the order status (`On Hold` or `Complete`), `status_code` returns the status identifiers (`holded`, `complete`, or a custom status code).
