@@ -12,6 +12,8 @@ The `subscribeProductAlertPrice` mutation subscribes the logged-in customer to a
 
 This mutation requires a valid [customer authentication token](../../customer/mutations/generate-token.md).
 
+Price alerts must be enabled for the store (**Stores** > **Configuration** > **Catalog** > **Catalog** > **Product Alerts** > **Allow Alert When Product Price Changes**). If they are disabled, the mutation returns an error and no subscription is created. Customers can still check and cancel their existing subscriptions.
+
 ## Syntax
 
 ```graphql
@@ -63,6 +65,7 @@ mutation {
 | `Customer is not logged in.` | The request does not include a valid customer authentication token. |
 | `Required parameter "sku" is missing.` | The `sku` field was not provided in the input. |
 | `Unable to subscribe to price alert. No such entity.` | No product exists with the specified SKU. |
+| `Price alerts are currently disabled.` | Price alerts are disabled for the current store. |
 | `Unable to subscribe to price alert` | An internal error occurred while creating the subscription. |
 
 ## Related topics
