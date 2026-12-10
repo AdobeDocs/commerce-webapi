@@ -119,6 +119,12 @@ mutation {
 }
 ```
 
+## Recently compared products
+
+<Fragment src="/_includes/saas-only.md"/>
+
+<Fragment src="/_includes/graphql/compare-list-history.md"/>
+
 ## Related topics
 
 *  [compareList query](../../products/queries/compare-list.md)
