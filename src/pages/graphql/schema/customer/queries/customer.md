@@ -652,7 +652,7 @@ The following example uses the `search` filter to return orders matching a term 
 
 <Fragment src="/_includes/graphql/order-status-code.md"/>
 
-The following example returns both `status` and `status_code` for the logged-in customer's orders.
+The following example retrieves order status codes for the logged-in customer's orders.
 
 **Request:**
 

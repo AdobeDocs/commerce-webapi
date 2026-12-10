@@ -73,35 +73,3 @@ The `guestOrderByToken` reference provides detailed information about the types 
 ## Order status code
 
 <Fragment src="/_includes/graphql/order-status-code.md"/>
-
-The following example returns both `status` and `status_code` for a guest order retrieved by token.
-
-**Request:**
-
-```graphql
-{
-  guestOrderByToken(
-    input: {
-      token: "0:3:OSScWU6PKLn3kFyMhNWyskG0opgVvFBnJmtuaFHKGwDFT83S6Kv9U39iYwixuU+vhwDz2AF4pCs3GtLhHbQ="
-    }
-  ) {
-    number
-    status
-    status_code
-  }
-}
-```
-
-**Response:**
-
-```json
-{
-  "data": {
-    "guestOrderByToken": {
-      "number": "000000001",
-      "status": "Pending",
-      "status_code": "pending"
-    }
-  }
-}
-```
