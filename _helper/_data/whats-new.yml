@@ -2,8 +2,22 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Tue Dec 8 16:36:33 2026
+updated: Fri Dec 11 17:10:30 2026
 entries:
+- description: "- Added the following REST enhancements for Adobe Commerce as a Cloud
+    Service: [Customer comparison lists](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-compare-lists/),
+    [PDF email attachments](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/#attach-files-to-an-email),
+    and [selective order item cancellation](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/order-management/#cancel-selected-order-items)."
+  versions: ''
+  type: major-update, new-topic
+  date: '2026-12-08'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/663
+  merge_commit: 73529bc8244c01c04e25fb237a5fb38dcebd0275
+  contributor: jhadobe
+  labels:
+  - major-update
+  - new-topic
+  - hold for release
 - description: Added CC and BCC options to [custom email](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/)
     triggering in Adobe Commerce as a Cloud Service.
   versions: ''
