@@ -338,6 +338,71 @@ definitions:
     required:
     - name
     type: object
+  adobe-commerce-oauth2-server-data-client-result-interface:
+    description: Client CRUD response. `client_secret` is populated only on the create
+      response for a confidential client and is null everywhere else; `confidential`
+      is the durable indicator of whether a secret is set.
+    properties:
+      client_id:
+        description: Client ID.
+        type: string
+      client_secret:
+        description: Client secret.
+        type: string
+      confidential:
+        description: Whether the client is confidential, i.e. has a client secret
+          set (RFC 6749 §2.1).
+        type: boolean
+      created_at:
+        description: The creation time.
+        type: string
+      name:
+        description: Name.
+        type: string
+      redirect_uris:
+        description: Redirect URIs.
+        items:
+          type: string
+        type: array
+      scopes:
+        description: Scopes.
+        items:
+          type: string
+        type: array
+      status:
+        description: Status.
+        type: string
+      trusted:
+        description: Whether the client is trusted (skips the consent screen).
+        type: boolean
+    required:
+    - confidential
+    - trusted
+    - redirect_uris
+    - scopes
+    type: object
+  adobe-commerce-oauth2-server-data-client-result-search-results-interface:
+    description: getList envelope for client CRUD. Items are the secret-safe transport
+      DTO (ClientResultInterface), never the engine's ClientInterface aggregate —
+      the latter exposes the client_secret_hash getter, which must never cross the
+      HTTP boundary. Total count + search criteria complete the standard Magento SearchResults
+      contract for grid paging/sorting.
+    properties:
+      items:
+        description: The client results.
+        items:
+          "$ref": "#/definitions/adobe-commerce-oauth2-server-data-client-result-interface"
+        type: array
+      search_criteria:
+        "$ref": "#/definitions/framework-search-criteria-interface"
+      total_count:
+        description: Total count.
+        type: integer
+    required:
+    - items
+    - search_criteria
+    - total_count
+    type: object
   adobe-commerce-webhooks-core-saas-data-supported-webhook-interface:
     description: Interface for supported webhook data returned in webapi requests
     properties:
@@ -2556,6 +2621,10 @@ definitions:
       increment_id:
         description: Increment ID.
         type: string
+      is_default:
+        description: Whether this address is the default billing or shipping address
+          for its company.
+        type: boolean
       lastname:
         description: Last name.
         type: string
@@ -3206,9 +3275,34 @@ definitions:
     required:
     - value_index
     type: object
+  custom-email-send-data-email-attachment-interface:
+    description: File attached to a custom email, uploaded beforehand with the CUSTOM_EMAIL_ATTACHMENT
+      presigned upload type.
+    properties:
+      filename:
+        description: File name shown to the recipient; defaults to the name the file
+          was uploaded with.
+        type: string
+      key:
+        description: File key returned by initiate-upload and confirmed by finish-upload
+          (e.g. "label_<24 hex>.pdf").
+        type: string
+    required:
+    - key
+    type: object
   custom-email-send-data-send-email-response-interface:
     description: Response DTO after accepting a custom email for delivery.
     properties:
+      bcc_emails:
+        description: BCC recipients the email was sent to (if any).
+        items:
+          type: string
+        type: array
+      cc_emails:
+        description: CC recipients the email was sent to (if any).
+        items:
+          type: string
+        type: array
       message:
         description: Message (e.g. "Email accepted for delivery").
         type: string
@@ -3843,6 +3937,102 @@ definitions:
         description: Customer segments list.
         items:
           "$ref": "#/definitions/customer-segment-storefront-compatibility-data-customer-segment-interface"
+        type: array
+      search_criteria:
+        "$ref": "#/definitions/framework-search-criteria-interface"
+      total_count:
+        description: Total count.
+        type: integer
+    required:
+    - items
+    - search_criteria
+    - total_count
+    type: object
+  customer-wishlist-admin-api-data-wishlist-interface:
+    description: A customer's wish list, as seen by an admin or integration caller.
+    properties:
+      is_default:
+        description: This is the customer's default wish list.
+        type: boolean
+      items_count:
+        description: The number of items added in the requested website's store views.
+        type: integer
+      name:
+        description: The wish list name; null for a wish list that was never named
+          (e.g. the default one).
+        type: string
+      updated_at:
+        description: The last update time (UTC, `Y-m-d H:i:s`).
+        type: string
+      wishlist_id:
+        description: The wish list id.
+        type: integer
+    required:
+    - wishlist_id
+    - is_default
+    - items_count
+    type: object
+  customer-wishlist-admin-api-data-wishlist-item-interface:
+    description: A wish list item, with the data needed to add it to an Admin cart
+      through POST /V1/carts/:quoteId/items.
+    properties:
+      added_at:
+        description: The time the item was added (UTC, `Y-m-d H:i:s`).
+        type: string
+      description:
+        description: The customer's comment on the item.
+        type: string
+      item_id:
+        description: The wish list item id.
+        type: integer
+      name:
+        description: The product name in the item's store view; null when the product
+          no longer exists.
+        type: string
+      product_id:
+        description: The product id; for configurable products, the parent product
+          id.
+        type: integer
+      product_option:
+        "$ref": "#/definitions/quote-data-product-option-interface"
+      product_type:
+        description: The product type id; null when the product no longer exists.
+        type: string
+      qty:
+        description: The quantity saved on the wish list.
+        type: number
+      sku:
+        description: The product SKU; null when the product no longer exists.
+        type: string
+      status:
+        description: 'Whether the item can be added to a cart as returned: one of
+          the STATUS_* constants.'
+        type: string
+      status_message:
+        description: The reason when the status isn't `available`.
+        type: string
+      store_id:
+        description: The id of the store view the item was added in.
+        type: integer
+      wishlist_id:
+        description: The wish list id.
+        type: integer
+    required:
+    - item_id
+    - wishlist_id
+    - product_id
+    - qty
+    - store_id
+    - status
+    type: object
+  customer-wishlist-admin-api-data-wishlist-item-search-results-interface:
+    description: A page of wish list items. Left untyped (no native return/param types)
+      for compatibility with `Magento\Framework\Api\SearchResults`.
+    properties:
+      items:
+        description: Wish list items.
+        items:
+          "$ref": "#/definitions/customer-wishlist-admin-api-data-wishlist-item-interface"
         type: array
       search_criteria:
         "$ref": "#/definitions/framework-search-criteria-interface"
@@ -6469,6 +6659,8 @@ definitions:
   quote-data-cart-item-extension-interface:
     description: ExtensionInterface class for @see \Magento\Quote\Api\Data\CartItemInterface
     properties:
+      apply_discounts:
+        type: boolean
       custom_price:
         type: number
       discounts:
@@ -6479,6 +6671,8 @@ definitions:
         "$ref": "#/definitions/negotiable-quote-data-negotiable-quote-item-interface"
       nominated_source_code:
         type: string
+      reset_custom_price:
+        type: boolean
     type: object
   quote-data-cart-item-interface:
     description: Interface CartItemInterface
@@ -7300,6 +7494,358 @@ definitions:
     - key
     - expires_at
     type: object
+  saas-compare-list-rest-data-compare-list-item-interface:
+    description: A product in a customer's comparison list, evaluated for the requested
+      store view. Compare items retain no quantity or product options; those must
+      be collected separately before adding the product to an Admin cart, and always
+      when requires_configuration is true.
+    properties:
+      added_in_store_id:
+        description: The store view the product was added to the list in; absent if
+          that store was deleted.
+        type: integer
+      is_available:
+        description: The product is enabled in the requested store view and assigned
+          to its website.
+        type: boolean
+      item_id:
+        description: The compare item id (stable for the life of the item).
+        type: integer
+      name:
+        description: The product name in the requested store view.
+        type: string
+      product_id:
+        description: The product id.
+        type: integer
+      requires_configuration:
+        description: Options must be chosen before adding, e.g. for composite products
+          or separately purchased links.
+        type: boolean
+      sku:
+        description: The product SKU; absent only when the product can no longer be
+          loaded.
+        type: string
+      type_id:
+        description: The product type, e.g. simple or configurable.
+        type: string
+      unavailable_reason:
+        description: PRODUCT_NOT_FOUND, PRODUCT_DISABLED or NOT_IN_WEBSITE when the
+          product is unavailable.
+        type: string
+    required:
+    - item_id
+    - product_id
+    - is_available
+    - requires_configuration
+    type: object
+  saas-compare-list-rest-data-customer-compare-list-interface:
+    description: One page of a customer's comparison list, resolved for a store view.
+    properties:
+      customer_id:
+        description: The customer id.
+        type: integer
+      items:
+        description: The items of the requested page.
+        items:
+          "$ref": "#/definitions/saas-compare-list-rest-data-compare-list-item-interface"
+        type: array
+      list_id:
+        description: The customer's compare list id; absent when no list record exists;
+          an empty list may still have one.
+        type: integer
+      search_criteria:
+        "$ref": "#/definitions/framework-search-criteria-interface"
+      store_id:
+        description: The requested store view id.
+        type: integer
+      total_count:
+        description: The number of items in the whole list.
+        type: integer
+      website_id:
+        description: The website of the requested store view.
+        type: integer
+    required:
+    - customer_id
+    - website_id
+    - store_id
+    - items
+    - total_count
+    - search_criteria
+    type: object
+  saas-compare-list-rest-data-customer-recently-compared-interface:
+    description: One page of a customer's recently compared product history, resolved
+      for a store view.
+    properties:
+      customer_id:
+        description: The customer id.
+        type: integer
+      items:
+        description: The items of the requested page, ordered from most recently compared
+          to oldest.
+        items:
+          "$ref": "#/definitions/saas-compare-list-rest-data-recently-compared-item-interface"
+        type: array
+      reporting_enabled:
+        description: Product-comparison event reporting is currently enabled in configuration.
+        type: boolean
+      search_criteria:
+        "$ref": "#/definitions/framework-search-criteria-interface"
+      store_id:
+        description: The requested store view id.
+        type: integer
+      total_count:
+        description: The total number of distinct recently compared products outside
+          the active comparison list.
+        type: integer
+      website_id:
+        description: The website of the requested store view.
+        type: integer
+    required:
+    - customer_id
+    - website_id
+    - store_id
+    - reporting_enabled
+    - items
+    - total_count
+    - search_criteria
+    type: object
+  saas-compare-list-rest-data-recently-compared-item-interface:
+    description: A product from a customer's recently compared history, evaluated
+      for the requested store view. Comparison history retains no quantity or product
+      options; those must be collected separately before adding the product to an
+      Admin cart, and always when requires_configuration is true.
+    properties:
+      compared_at:
+        description: The UTC timestamp ("Y-m-d H:i:s") when the product was most recently
+          compared in the store view.
+        type: string
+      event_id:
+        description: The report event id of the customer's latest comparison of this
+          product in the store view.
+        type: integer
+      is_available:
+        description: The product is enabled in the requested store view and assigned
+          to its website.
+        type: boolean
+      name:
+        description: The product name in the requested store view.
+        type: string
+      product_id:
+        description: The product id.
+        type: integer
+      requires_configuration:
+        description: Options must be chosen before adding, e.g. for composite products
+          or separately purchased links.
+        type: boolean
+      sku:
+        description: The product SKU; absent only when the product has been deleted
+          or can no longer be loaded.
+        type: string
+      type_id:
+        description: The product type, e.g. simple or configurable.
+        type: string
+      unavailable_reason:
+        description: PRODUCT_NOT_FOUND, PRODUCT_DISABLED or NOT_IN_WEBSITE when the
+          product is unavailable.
+        type: string
+    required:
+    - event_id
+    - product_id
+    - compared_at
+    - is_available
+    - requires_configuration
+    type: object
+  saas-inventory-source-reservations-rest-data-cart-item-nomination-interface:
+    description: Current source nomination state of one cart item.
+    properties:
+      errors:
+        description: Why the current nomination is no longer valid; empty while it
+          is valid.
+        items:
+          "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-nominated-source-error-interface"
+        type: array
+      item_id:
+        description: The cart item id.
+        type: integer
+      nominated_source:
+        "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-nominated-source-interface"
+      sku:
+        description: The cart item SKU.
+        type: string
+      source_code:
+        description: The persisted nominated source code, or null when nothing is
+          nominated.
+        type: string
+    required:
+    - item_id
+    - sku
+    - errors
+    type: object
+  saas-inventory-source-reservations-rest-data-cart-nominations-result-interface:
+    description: Outcome of setting source nominations on a cart.
+    properties:
+      items:
+        description: The current nomination state of every cart item after the update.
+        items:
+          "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-cart-item-nomination-interface"
+        type: array
+      rejected_items:
+        description: The requested nominations that were not applied.
+        items:
+          "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-rejected-nomination-interface"
+        type: array
+    required:
+    - items
+    - rejected_items
+    type: object
+  saas-inventory-source-reservations-rest-data-nominated-source-error-interface:
+    description: Reason a cart item's current source nomination is no longer valid.
+    properties:
+      code:
+        description: 'The error code: UNKNOWN_SOURCE, SOURCE_DISABLED or NOT_ENOUGH_QTY.'
+        type: string
+      message:
+        description: A human-readable description of the error.
+        type: string
+    required:
+    - code
+    - message
+    type: object
+  saas-inventory-source-reservations-rest-data-nominated-source-interface:
+    description: Live snapshot of the source currently nominated for a cart item.
+    properties:
+      available_qty:
+        description: The exact quantity available at the source, net of source-level
+          reservations.
+        type: number
+      is_in_stock:
+        description: Whether the SKU is in stock at the source.
+        type: boolean
+      sku:
+        description: The cart item SKU the availability is reported for.
+        type: string
+      source_code:
+        description: The nominated source code.
+        type: string
+    required:
+    - source_code
+    - sku
+    - is_in_stock
+    type: object
+  saas-inventory-source-reservations-rest-data-nominated-source-request-item-interface:
+    description: 'A requested source nomination for one cart item: a source code to
+      nominate, or null to clear.'
+    properties:
+      item_id:
+        description: The cart item id (as returned by the cart items API).
+        type: integer
+      source_code:
+        description: The source code to nominate, or null to clear the nomination.
+        type: string
+    required:
+    - item_id
+    type: object
+  saas-inventory-source-reservations-rest-data-nominated-sources-request-interface:
+    description: 'Request body of a source-nomination update: the nominations to set
+      or clear on cart items.'
+    properties:
+      items:
+        description: The requested nominations.
+        items:
+          "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-nominated-source-request-item-interface"
+        type: array
+    required:
+    - items
+    type: object
+  saas-inventory-source-reservations-rest-data-rejected-nomination-interface:
+    description: A requested source nomination that was not applied.
+    properties:
+      available_qty:
+        description: The exact quantity available at the source, for NOT_ENOUGH_QTY
+          rejections.
+        type: number
+      code:
+        description: 'The rejection code: UNKNOWN_SOURCE, SOURCE_DISABLED, NOT_ENOUGH_QTY
+          or SKU_SOURCE_CONFLICT.'
+        type: string
+      item_id:
+        description: The cart item id of the rejected nomination.
+        type: integer
+      message:
+        description: A human-readable description of the rejection.
+        type: string
+      requested_qty:
+        description: The requested quantity, for NOT_ENOUGH_QTY rejections.
+        type: number
+    required:
+    - item_id
+    - code
+    - message
+    type: object
+  saas-inventory-source-reservations-rest-data-sku-source-availability-interface:
+    description: Source-level availability of one SKU across the requested sources.
+    properties:
+      sku:
+        description: The SKU.
+        type: string
+      sources:
+        description: Availability at each requested source assigned to the store's
+          stock.
+        items:
+          "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-source-availability-interface"
+        type: array
+    required:
+    - sku
+    - sources
+    type: object
+  saas-inventory-source-reservations-rest-data-source-availability-interface:
+    description: Source-level availability of a SKU at one inventory source.
+    properties:
+      available_qty:
+        description: The exact physical quantity at the source net of source-level
+          reservations.
+        type: number
+      is_in_stock:
+        description: Whether the SKU is in stock at the source.
+        type: boolean
+      is_pickup_location_active:
+        description: Whether the source is an active in-store pickup location.
+        type: boolean
+      name:
+        description: The source name.
+        type: string
+      source_code:
+        description: The source code.
+        type: string
+    required:
+    - source_code
+    - is_pickup_location_active
+    - available_qty
+    - is_in_stock
+    type: object
+  saas-inventory-source-reservations-rest-data-stock-availability-interface:
+    description: Stock-level availability of one SKU for a store's sales channel.
+    properties:
+      backorder_message:
+        description: The backorder notice to show the customer, if any.
+        type: string
+      is_in_stock:
+        description: Whether the SKU is in stock.
+        type: boolean
+      is_salable:
+        description: Whether the SKU can currently be purchased.
+        type: boolean
+      salable_qty:
+        description: The exact stock-level salable quantity.
+        type: number
+      sku:
+        description: The SKU.
+        type: string
+    required:
+    - sku
+    - is_in_stock
+    - is_salable
+    type: object
   sales-data-creditmemo-comment-creation-extension-interface:
     description: ExtensionInterface class for @see \Magento\Sales\Api\Data\CreditmemoCommentCreationInterface
     type: object
@@ -7852,6 +8398,8 @@ definitions:
     properties:
       custom_capture_amount:
         type: number
+      custom_capture_amount_reason:
+        type: string
     type: object
   sales-data-invoice-creation-arguments-interface:
     description: Interface for creation arguments for Invoice.
@@ -10062,6 +10610,68 @@ definitions:
     - search_criteria
     - total_count
     type: object
+  sales-order-partial-cancel-api-data-cancel-item-interface:
+    description: Identifies a selected parent line and an optional cancellation delta
+      in parent units.
+    properties:
+      order_item_id:
+        description: The selected order item ID.
+        type: integer
+      qty:
+        description: The optional exact cancellation delta; omission selects the full
+          eligible remainder.
+        type: number
+    required:
+    - order_item_id
+    type: object
+  sales-order-partial-cancel-api-data-cancellation-item-result-interface:
+    description: Reports current quantities for one concrete order line, including
+      dependent lines.
+    properties:
+      newly_canceled_qty:
+        description: Only the quantity cancelled by this invocation.
+        type: number
+      order_item_id:
+        description: The order line ID.
+        type: integer
+      remaining_cancellable_qty:
+        description: The current native cancellable remainder.
+        type: number
+      total_canceled_qty:
+        description: The cumulative recorded cancellation quantity.
+        type: number
+    required:
+    - order_item_id
+    - newly_canceled_qty
+    - total_canceled_qty
+    - remaining_cancellable_qty
+    type: object
+  sales-order-partial-cancel-api-data-cancellation-result-interface:
+    description: Reports a selected parent's outcome and the quantities of its dependent
+      tree.
+    properties:
+      items:
+        description: Current per-line outcomes, including dummy parents and dependent
+          children.
+        items:
+          "$ref": "#/definitions/sales-order-partial-cancel-api-data-cancellation-item-result-interface"
+        type: array
+      order_item_id:
+        description: The requested parent order item ID.
+        type: integer
+      order_state:
+        description: The current order state after the operation, not its configured
+          status.
+        type: string
+      outcome:
+        description: Canceled or already_canceled.
+        type: string
+    required:
+    - order_item_id
+    - outcome
+    - order_state
+    - items
+    type: object
   sales-rule-data-condition-extension-interface:
     description: ExtensionInterface class for @see \Magento\SalesRule\Api\Data\ConditionInterface
     properties:
@@ -10263,6 +10873,8 @@ definitions:
         type: string
       reward_points_delta:
         type: integer
+      use_coupon_expiration:
+        type: boolean
     type: object
   sales-rule-data-rule-interface:
     description: Interface RuleInterface
@@ -11189,7 +11801,7 @@ definitions:
 host: https://<server>.api.commerce.adobe.com/<tenant-id>
 info:
   title: Adobe Commerce as a Cloud Service
-  version: November 2026
+  version: December 2026
   description:
     "$ref": intro/accs-intro.md
 paths:
@@ -13906,6 +14518,91 @@ paths:
       tags:
       - carts/{cartId}/items/{itemId}
       summary: carts/{cartId}/items/{itemId}
+  "/V1/carts/{cartId}/nominated-sources":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Returns the current source nomination state of every item in the
+        cart.
+      operationId: GetV1CartsCartIdNominatedsources
+      parameters:
+      - in: path
+        name: cartId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            items:
+              "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-cart-item-nomination-interface"
+            type: array
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - carts/{cartId}/nominated-sources
+      summary: carts/{cartId}/nominated-sources
+    put:
+      consumes:
+      - application/json
+      - application/xml
+      description: Sets or clears source nominations on cart items. Valid nominations
+        are saved and invalid ones returned as rejected_items. An item that does not
+        belong to the cart fails the whole request before anything is written.
+      operationId: PutV1CartsCartIdNominatedsources
+      parameters:
+      - in: path
+        name: cartId
+        required: true
+        type: integer
+      - in: body
+        name: PutV1CartsCartIdNominatedsourcesBody
+        schema:
+          properties:
+            nominations:
+              "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-nominated-sources-request-interface"
+          required:
+          - nominations
+          type: object
+          xml:
+            name: request
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-cart-nominations-result-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - carts/{cartId}/nominated-sources
+      summary: carts/{cartId}/nominated-sources
   "/V1/carts/{cartId}/order":
     put:
       consumes:
@@ -17764,6 +18461,22 @@ paths:
         name: PostV1CustomemailSendBody
         schema:
           properties:
+            attachments:
+              description: Optional files uploaded with the CUSTOM_EMAIL_ATTACHMENT
+                presigned type
+              items:
+                "$ref": "#/definitions/custom-email-send-data-email-attachment-interface"
+              type: array
+            bccEmails:
+              description: Optional BCC recipients (hidden from all recipients)
+              items:
+                type: string
+              type: array
+            ccEmails:
+              description: Optional CC recipients (visible to all recipients)
+              items:
+                type: string
+              type: array
             recipientEmail:
               description: Recipient email address
               type: string
@@ -19307,6 +20020,70 @@ paths:
       tags:
       - customers/{customerId}/companyRoles
       summary: customers/{customerId}/companyRoles
+  "/V1/customers/{customerId}/compare-list/items":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Returns one page of the customer's comparison-list items, oldest
+        first (ordered by item id).
+      operationId: GetV1CustomersCustomerIdComparelistItems
+      parameters:
+      - in: path
+        name: customerId
+        required: true
+        type: integer
+      - description: Field
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][field]
+        type: string
+      - description: Value
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][value]
+        type: string
+      - description: Condition type
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][conditionType]
+        type: string
+      - description: Sorting field.
+        in: query
+        name: searchCriteria[sortOrders][0][field]
+        type: string
+      - description: Sorting direction.
+        in: query
+        name: searchCriteria[sortOrders][0][direction]
+        type: string
+      - description: Page size.
+        in: query
+        name: searchCriteria[pageSize]
+        type: integer
+      - description: Current page.
+        in: query
+        name: searchCriteria[currentPage]
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/saas-compare-list-rest-data-customer-compare-list-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - customers/{customerId}/compare-list/items
+      summary: customers/{customerId}/compare-list/items
   "/V1/customers/{customerId}/confirm":
     get:
       consumes:
@@ -19381,6 +20158,70 @@ paths:
       tags:
       - customers/{customerId}/permissions/readonly
       summary: customers/{customerId}/permissions/readonly
+  "/V1/customers/{customerId}/recently-compared/items":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Returns one page of the customer's recently compared product history
+        for the store view, most recent first.
+      operationId: GetV1CustomersCustomerIdRecentlycomparedItems
+      parameters:
+      - in: path
+        name: customerId
+        required: true
+        type: integer
+      - description: Field
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][field]
+        type: string
+      - description: Value
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][value]
+        type: string
+      - description: Condition type
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][conditionType]
+        type: string
+      - description: Sorting field.
+        in: query
+        name: searchCriteria[sortOrders][0][field]
+        type: string
+      - description: Sorting direction.
+        in: query
+        name: searchCriteria[sortOrders][0][direction]
+        type: string
+      - description: Page size.
+        in: query
+        name: searchCriteria[pageSize]
+        type: integer
+      - description: Current page.
+        in: query
+        name: searchCriteria[currentPage]
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/saas-compare-list-rest-data-customer-recently-compared-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - customers/{customerId}/recently-compared/items
+      summary: customers/{customerId}/recently-compared/items
   "/V1/customers/{customerId}/shippingAddress":
     get:
       consumes:
@@ -19457,6 +20298,121 @@ paths:
       tags:
       - customers/{customerId}/token
       summary: customers/{customerId}/token
+  "/V1/customers/{customerId}/wishlists":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Get the customer's wish lists, scoped to a website. Ordered by
+        wish list id ascending, so the default wish list comes first. When multiple
+        wish lists are disabled for the website, only the default wish list is returned.
+        Returns an empty list when the customer has none. `items_count` counts only
+        the items added in the website's store views.
+      operationId: GetV1CustomersCustomerIdWishlists
+      parameters:
+      - in: path
+        name: customerId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            items:
+              "$ref": "#/definitions/customer-wishlist-admin-api-data-wishlist-interface"
+            type: array
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - customers/{customerId}/wishlists
+      summary: customers/{customerId}/wishlists
+  "/V1/customers/{customerId}/wishlists/{wishlistId}/items":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Get a page of the wish list's items that were added in the website's
+        store views. Items are ordered by `added_at` descending, then by item id descending.
+        Only `pageSize` (1-100, default 20) and `currentPage` (from 1, default 1)
+        of $searchCriteria are supported. A page past the last one is empty. Items
+        whose product is disabled or removed from the website are still returned with
+        `status` = `product_unavailable`. Normal product deletion also deletes its
+        wish list items through a foreign-key cascade. Those items are absent from
+        both results and counts; deleted-product history is not retained.
+      operationId: GetV1CustomersCustomerIdWishlistsWishlistIdItems
+      parameters:
+      - in: path
+        name: customerId
+        required: true
+        type: integer
+      - in: path
+        name: wishlistId
+        required: true
+        type: integer
+      - description: Field
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][field]
+        type: string
+      - description: Value
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][value]
+        type: string
+      - description: Condition type
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][conditionType]
+        type: string
+      - description: Sorting field.
+        in: query
+        name: searchCriteria[sortOrders][0][field]
+        type: string
+      - description: Sorting direction.
+        in: query
+        name: searchCriteria[sortOrders][0][direction]
+        type: string
+      - description: Page size.
+        in: query
+        name: searchCriteria[pageSize]
+        type: integer
+      - description: Current page.
+        in: query
+        name: searchCriteria[currentPage]
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/customer-wishlist-admin-api-data-wishlist-item-search-results-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - customers/{customerId}/wishlists/{wishlistId}/items
+      summary: customers/{customerId}/wishlists/{wishlistId}/items
   "/V1/customers/{email}/activate":
     put:
       consumes:
@@ -21830,6 +22786,64 @@ paths:
       tags:
       - inventory/low-quantity-notifications-delete
       summary: inventory/low-quantity-notifications-delete
+  "/V1/inventory/source-availability":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Returns per-source availability, one entry per requested SKU in
+        request order.
+      operationId: GetV1InventorySourceavailability
+      parameters:
+      - description: Store view whose sales-channel stock scopes the sources.
+        in: query
+        name: storeId
+        required: true
+        type: integer
+      - in: query
+        items:
+          type: string
+        name: skus
+        required: true
+        type: array
+      - description: Restrict to these sources; sources outside the store's stock
+          are ignored.
+        in: query
+        items:
+          type: string
+        name: sourceCodes
+        required: false
+        type: array
+      - description: Omit sources where the SKU is not in stock.
+        in: query
+        name: onlyInStock
+        required: false
+        type: boolean
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            items:
+              "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-sku-source-availability-interface"
+            type: array
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - inventory/source-availability
+      summary: inventory/source-availability
   "/V1/inventory/source-items":
     get:
       consumes:
@@ -22208,6 +23222,51 @@ paths:
       tags:
       - inventory/sources/{sourceCode}
       summary: inventory/sources/{sourceCode}
+  "/V1/inventory/stock-availability":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Returns stock-level availability, one entry per requested SKU in
+        request order.
+      operationId: GetV1InventoryStockavailability
+      parameters:
+      - description: Store view whose sales-channel stock is evaluated.
+        in: query
+        name: storeId
+        required: true
+        type: integer
+      - in: query
+        items:
+          type: string
+        name: skus
+        required: true
+        type: array
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            items:
+              "$ref": "#/definitions/saas-inventory-source-reservations-rest-data-stock-availability-interface"
+            type: array
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        '500':
+          description: Internal Server error
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - inventory/stock-availability
+      summary: inventory/stock-availability
   "/V1/inventory/stock-resolver/{type}/{code}":
     get:
       consumes:
@@ -24295,6 +25354,224 @@ paths:
       tags:
       - negotiableQuoteTemplate/{templateId}
       summary: negotiableQuoteTemplate/{templateId}
+  "/V1/oauth2ac/clients":
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Get clients matching the search criteria.
+      operationId: GetV1Oauth2acClients
+      parameters:
+      - description: Field
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][field]
+        type: string
+      - description: Value
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][value]
+        type: string
+      - description: Condition type
+        in: query
+        name: searchCriteria[filterGroups][0][filters][0][conditionType]
+        type: string
+      - description: Sorting field.
+        in: query
+        name: searchCriteria[sortOrders][0][field]
+        type: string
+      - description: Sorting direction.
+        in: query
+        name: searchCriteria[sortOrders][0][direction]
+        type: string
+      - description: Page size.
+        in: query
+        name: searchCriteria[pageSize]
+        type: integer
+      - description: Current page.
+        in: query
+        name: searchCriteria[currentPage]
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/adobe-commerce-oauth2-server-data-client-result-search-results-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - oauth2ac/clients
+      summary: oauth2ac/clients
+    post:
+      consumes:
+      - application/json
+      - application/xml
+      description: Create a client.
+      operationId: PostV1Oauth2acClients
+      parameters:
+      - in: body
+        name: PostV1Oauth2acClientsBody
+        schema:
+          properties:
+            name:
+              type: string
+            redirectUris:
+              items:
+                type: string
+              type: array
+            scopes:
+              items:
+                type: string
+              type: array
+            trusted:
+              type: boolean
+          required:
+          - name
+          type: object
+          xml:
+            name: request
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/adobe-commerce-oauth2-server-data-client-result-interface"
+        '400':
+          description: 400 Bad Request
+          schema:
+            "$ref": "#/definitions/error-response"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - oauth2ac/clients
+      summary: oauth2ac/clients
+  "/V1/oauth2ac/clients/{clientId}":
+    delete:
+      consumes:
+      - application/json
+      - application/xml
+      description: Delete a client.
+      operationId: DeleteV1Oauth2acClientsClientId
+      parameters:
+      - in: path
+        name: clientId
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - oauth2ac/clients/{clientId}
+      summary: oauth2ac/clients/{clientId}
+    get:
+      consumes:
+      - application/json
+      - application/xml
+      description: Get a client by client ID.
+      operationId: GetV1Oauth2acClientsClientId
+      parameters:
+      - in: path
+        name: clientId
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/adobe-commerce-oauth2-server-data-client-result-interface"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - oauth2ac/clients/{clientId}
+      summary: oauth2ac/clients/{clientId}
+    put:
+      consumes:
+      - application/json
+      - application/xml
+      description: Update a client.
+      operationId: PutV1Oauth2acClientsClientId
+      parameters:
+      - in: path
+        name: clientId
+        required: true
+        type: string
+      - in: body
+        name: PutV1Oauth2acClientsClientIdBody
+        schema:
+          properties:
+            name:
+              type: string
+            redirectUris:
+              items:
+                type: string
+              type: array
+            scopes:
+              items:
+                type: string
+              type: array
+            status:
+              type: integer
+            trusted:
+              type: boolean
+          type: object
+          xml:
+            name: request
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            "$ref": "#/definitions/adobe-commerce-oauth2-server-data-client-result-interface"
+        '400':
+          description: 400 Bad Request
+          schema:
+            "$ref": "#/definitions/error-response"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - oauth2ac/clients/{clientId}
+      summary: oauth2ac/clients/{clientId}
   "/V1/oope_observability/subscription":
     get:
       consumes:
@@ -25887,6 +27164,57 @@ paths:
       tags:
       - orders/{id}/unhold
       summary: orders/{id}/unhold
+  "/V1/orders/{orderId}/cancel-items":
+    post:
+      consumes:
+      - application/json
+      - application/xml
+      description: Cancels selected parents and their dependent items without cancelling
+        payment.
+      operationId: PostV1OrdersOrderIdCancelitems
+      parameters:
+      - in: path
+        name: orderId
+        required: true
+        type: integer
+      - in: body
+        name: PostV1OrdersOrderIdCancelitemsBody
+        schema:
+          properties:
+            items:
+              items:
+                "$ref": "#/definitions/sales-order-partial-cancel-api-data-cancel-item-interface"
+              type: array
+          required:
+          - items
+          type: object
+          xml:
+            name: request
+      produces:
+      - application/json
+      - application/xml
+      responses:
+        '200':
+          description: 200 Success.
+          schema:
+            items:
+              "$ref": "#/definitions/sales-order-partial-cancel-api-data-cancellation-result-interface"
+            type: array
+        '400':
+          description: 400 Bad Request
+          schema:
+            "$ref": "#/definitions/error-response"
+        '401':
+          description: 401 Unauthorized
+          schema:
+            "$ref": "#/definitions/error-response"
+        default:
+          description: Unexpected error
+          schema:
+            "$ref": "#/definitions/error-response"
+      tags:
+      - orders/{orderId}/cancel-items
+      summary: orders/{orderId}/cancel-items
   "/V1/orders/{orderId}/customAttributes":
     post:
       consumes:
@@ -33167,6 +34495,7 @@ tags:
 - name: carts/{cartId}/giftCards/{giftCardCode}
 - name: carts/{cartId}/items
 - name: carts/{cartId}/items/{itemId}
+- name: carts/{cartId}/nominated-sources
 - name: carts/{cartId}/order
 - name: carts/{cartId}/payment-methods
 - name: carts/{cartId}/selected-payment-method
@@ -33257,10 +34586,14 @@ tags:
 - name: customers/{customerId}/companies
 - name: customers/{customerId}/companies/{companyId}
 - name: customers/{customerId}/companyRoles
+- name: customers/{customerId}/compare-list/items
 - name: customers/{customerId}/confirm
 - name: customers/{customerId}/permissions/readonly
+- name: customers/{customerId}/recently-compared/items
 - name: customers/{customerId}/shippingAddress
 - name: customers/{customerId}/token
+- name: customers/{customerId}/wishlists
+- name: customers/{customerId}/wishlists/{wishlistId}/items
 - name: customers/{email}/activate
 - name: customers/addresses/{addressId}
 - name: customers/companies
@@ -33312,12 +34645,14 @@ tags:
 - name: inventory/low-quantity-notification
 - name: inventory/low-quantity-notification/{sourceCode}/{sku}
 - name: inventory/low-quantity-notifications-delete
+- name: inventory/source-availability
 - name: inventory/source-items
 - name: inventory/source-items-delete
 - name: inventory/source-selection-algorithm-list
 - name: inventory/source-selection-algorithm-result
 - name: inventory/sources
 - name: inventory/sources/{sourceCode}
+- name: inventory/stock-availability
 - name: inventory/stock-resolver/{type}/{code}
 - name: inventory/stock-source-links
 - name: inventory/stock-source-links-delete
@@ -33360,6 +34695,8 @@ tags:
 - name: negotiableQuoteTemplate/referenceDocumentLink/{linkId}
 - name: negotiableQuoteTemplate/request
 - name: negotiableQuoteTemplate/submitToCustomer
+- name: oauth2ac/clients
+- name: oauth2ac/clients/{clientId}
 - name: oope_observability/subscription
 - name: oope_observability/subscription/{subscriptionId}
 - name: oope_payment_method
@@ -33388,6 +34725,7 @@ tags:
 - name: orders/{id}/hold
 - name: orders/{id}/statuses
 - name: orders/{id}/unhold
+- name: orders/{orderId}/cancel-items
 - name: orders/{orderId}/customAttributes
 - name: orders/{orderId}/edit/start
 - name: orders/{orderId}/edit/submit
@@ -33600,6 +34938,7 @@ x-tagGroups:
   - carts/{cartId}/giftCards/{giftCardCode}
   - carts/{cartId}/items
   - carts/{cartId}/items/{itemId}
+  - carts/{cartId}/nominated-sources
   - carts/{cartId}/order
   - carts/{cartId}/payment-methods
   - carts/{cartId}/selected-payment-method
@@ -33725,10 +35064,14 @@ x-tagGroups:
   - customers/{customerId}/companies
   - customers/{customerId}/companies/{companyId}
   - customers/{customerId}/companyRoles
+  - customers/{customerId}/compare-list/items
   - customers/{customerId}/confirm
   - customers/{customerId}/permissions/readonly
+  - customers/{customerId}/recently-compared/items
   - customers/{customerId}/shippingAddress
   - customers/{customerId}/token
+  - customers/{customerId}/wishlists
+  - customers/{customerId}/wishlists/{wishlistId}/items
   - customers/{email}/activate
 - name: directory
   tags:
@@ -33790,12 +35133,14 @@ x-tagGroups:
   - inventory/low-quantity-notification
   - inventory/low-quantity-notification/{sourceCode}/{sku}
   - inventory/low-quantity-notifications-delete
+  - inventory/source-availability
   - inventory/source-items
   - inventory/source-items-delete
   - inventory/source-selection-algorithm-list
   - inventory/source-selection-algorithm-result
   - inventory/sources
   - inventory/sources/{sourceCode}
+  - inventory/stock-availability
   - inventory/stock-resolver/{type}/{code}
   - inventory/stock-source-links
   - inventory/stock-source-links-delete
@@ -33852,6 +35197,10 @@ x-tagGroups:
   - negotiableQuoteTemplate/request
   - negotiableQuoteTemplate/submitToCustomer
   - negotiableQuoteTemplate/{templateId}
+- name: oauth2ac
+  tags:
+  - oauth2ac/clients
+  - oauth2ac/clients/{clientId}
 - name: oope_observability
   tags:
   - oope_observability/subscription
@@ -33899,6 +35248,7 @@ x-tagGroups:
   - orders/{id}/hold
   - orders/{id}/statuses
   - orders/{id}/unhold
+  - orders/{orderId}/cancel-items
   - orders/{orderId}/customAttributes
   - orders/{orderId}/edit/start
   - orders/{orderId}/edit/submit

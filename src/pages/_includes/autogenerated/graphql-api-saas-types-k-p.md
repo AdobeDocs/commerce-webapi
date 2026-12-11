@@ -15,8 +15,8 @@ Contains a key-value pair.
 
 ```json
 {
-  "name": "abc123",
-  "value": "xyz789"
+  "name": "xyz789",
+  "value": "abc123"
 }
 ```
 
@@ -59,7 +59,7 @@ Sets quote item note.
 ```json
 {
   "note": "abc123",
-  "quote_item_uid": "4",
+  "quote_item_uid": 4,
   "quote_uid": "4"
 }
 ```
@@ -94,10 +94,10 @@ Contains basic information about a product image or video.
 ```json
 {
   "disabled": false,
-  "label": "abc123",
+  "label": "xyz789",
   "position": 123,
   "types": ["abc123"],
-  "url": "xyz789"
+  "url": "abc123"
 }
 ```
 
@@ -133,12 +133,38 @@ Enumeration of media resource types
 
 | Field Name | Description |
 |------------|-------------|
+| `position` - [`String`](/reference/graphql/saas/types-q-s.md#string) | The position of the logo for the PayPal Pay Later messaging |
 | `type` - [`String`](/reference/graphql/saas/types-q-s.md#string) | The type of logo for the PayPal Pay Later messaging |
 
 #### Example
 
 ```json
-{"type": "abc123"}
+{
+  "position": "xyz789",
+  "type": "abc123"
+}
+```
+
+<HorizontalLine />
+
+### MessageStyleText
+
+#### Fields
+
+| Field Name | Description |
+|------------|-------------|
+| `align` - [`String`](/reference/graphql/saas/types-q-s.md#string) | The alignment of the text |
+| `color` - [`String`](/reference/graphql/saas/types-q-s.md#string) | The color of the text |
+| `size` - [`Int`](/reference/graphql/saas/types-f-i.md#int) | The size of the text in pixels |
+
+#### Example
+
+```json
+{
+  "align": "xyz789",
+  "color": "xyz789",
+  "size": 123
+}
 ```
 
 <HorizontalLine />
@@ -151,13 +177,15 @@ Enumeration of media resource types
 |------------|-------------|
 | `layout` - [`String`](/reference/graphql/saas/types-q-s.md#string) | The message layout |
 | `logo` - [`MessageStyleLogo`](#messagestylelogo) | The message logo |
+| `text` - [`MessageStyleText`](#messagestyletext) | The message text |
 
 #### Example
 
 ```json
 {
   "layout": "abc123",
-  "logo": MessageStyleLogo
+  "logo": MessageStyleLogo,
+  "text": MessageStyleText
 }
 ```
 
@@ -177,7 +205,7 @@ Defines a monetary value, including a numeric value and a currency code.
 #### Example
 
 ```json
-{"currency": "AFN", "value": 987.65}
+{"currency": "AFN", "value": 123.45}
 ```
 
 <HorizontalLine />
@@ -219,7 +247,7 @@ An input object that defines the items in a requisition list to be moved.
 #### Example
 
 ```json
-{"requisitionListItemUids": ["4"]}
+{"requisitionListItemUids": [4]}
 ```
 
 <HorizontalLine />
@@ -263,8 +291,8 @@ Move Line Item to Requisition List.
 ```json
 {
   "quote_item_uid": "4",
-  "quote_uid": "4",
-  "requisition_list_uid": 4
+  "quote_uid": 4,
+  "requisition_list_uid": "4"
 }
 ```
 
@@ -354,7 +382,7 @@ Contains details about a negotiable quote.
   "buyer": NegotiableQuoteUser,
   "comments": [NegotiableQuoteComment],
   "created_at": "xyz789",
-  "created_by": "abc123",
+  "created_by": "xyz789",
   "custom_attributes": [CustomAttribute],
   "email": "abc123",
   "expiration_date": "xyz789",
@@ -368,11 +396,11 @@ Contains details about a negotiable quote.
   "selected_payment_method": SelectedPaymentMethod,
   "shipping_addresses": [NegotiableQuoteShippingAddress],
   "status": "SUBMITTED",
-  "template_id": 4,
-  "template_name": "abc123",
-  "total_quantity": 123.45,
-  "uid": 4,
-  "updated_at": "xyz789"
+  "template_id": "4",
+  "template_name": "xyz789",
+  "total_quantity": 987.65,
+  "uid": "4",
+  "updated_at": "abc123"
 }
 ```
 
@@ -393,7 +421,7 @@ Defines the company's country.
 
 ```json
 {
-  "code": "abc123",
+  "code": "xyz789",
   "label": "abc123"
 }
 ```
@@ -431,7 +459,7 @@ Defines the billing or shipping address to be applied to the cart.
 ```json
 {
   "city": "abc123",
-  "company": "abc123",
+  "company": "xyz789",
   "country_code": "abc123",
   "custom_attributes": [AttributeValueInput],
   "fax": "xyz789",
@@ -440,11 +468,11 @@ Defines the billing or shipping address to be applied to the cart.
   "middlename": "xyz789",
   "postcode": "abc123",
   "prefix": "xyz789",
-  "region": "xyz789",
+  "region": "abc123",
   "region_id": 987,
   "save_in_address_book": true,
   "street": ["abc123"],
-  "suffix": "abc123",
+  "suffix": "xyz789",
   "telephone": "xyz789",
   "vat_id": "abc123"
 }
@@ -488,20 +516,20 @@ Defines the billing or shipping address to be applied to the cart.
 
 ```json
 {
-  "city": "abc123",
-  "company": "abc123",
+  "city": "xyz789",
+  "company": "xyz789",
   "company_address_id": "4",
   "country": NegotiableQuoteAddressCountry,
   "custom_attributes": [AttributeValueInterface],
-  "customer_address_uid": "4",
-  "fax": "abc123",
-  "firstname": "xyz789",
-  "lastname": "abc123",
+  "customer_address_uid": 4,
+  "fax": "xyz789",
+  "firstname": "abc123",
+  "lastname": "xyz789",
   "middlename": "abc123",
   "postcode": "abc123",
-  "prefix": "xyz789",
+  "prefix": "abc123",
   "region": NegotiableQuoteAddressRegion,
-  "street": ["xyz789"],
+  "street": ["abc123"],
   "suffix": "xyz789",
   "telephone": "xyz789",
   "uid": "4",
@@ -564,24 +592,24 @@ Defines the company's state or province.
 
 ```json
 {
-  "city": "xyz789",
+  "city": "abc123",
   "company": "abc123",
   "company_address_id": 4,
   "country": NegotiableQuoteAddressCountry,
   "custom_attributes": [AttributeValueInterface],
-  "customer_address_uid": 4,
+  "customer_address_uid": "4",
   "fax": "abc123",
   "firstname": "xyz789",
   "lastname": "abc123",
-  "middlename": "xyz789",
-  "postcode": "abc123",
-  "prefix": "xyz789",
+  "middlename": "abc123",
+  "postcode": "xyz789",
+  "prefix": "abc123",
   "region": NegotiableQuoteAddressRegion,
-  "street": ["abc123"],
+  "street": ["xyz789"],
   "suffix": "xyz789",
   "telephone": "abc123",
-  "uid": "4",
-  "vat_id": "xyz789"
+  "uid": 4,
+  "vat_id": "abc123"
 }
 ```
 
@@ -606,10 +634,10 @@ Defines the billing address.
 ```json
 {
   "address": NegotiableQuoteAddressInput,
-  "company_address_id": 4,
-  "customer_address_uid": "4",
+  "company_address_id": "4",
+  "customer_address_uid": 4,
   "same_as_shipping": false,
-  "use_for_shipping": false
+  "use_for_shipping": true
 }
 ```
 
@@ -639,7 +667,7 @@ Contains a single plain text comment from either the buyer or seller.
   "created_at": "xyz789",
   "creator_type": "BUYER",
   "text": "abc123",
-  "uid": 4
+  "uid": "4"
 }
 ```
 
@@ -718,7 +746,7 @@ Contains the commend provided by the buyer.
 ```json
 {
   "attachments": [NegotiableQuoteCommentAttachmentInput],
-  "comment": "xyz789"
+  "comment": "abc123"
 }
 ```
 
@@ -904,7 +932,7 @@ Contains lists of products that have been removed from the catalog and negotiabl
 
 ```json
 {
-  "products_removed_from_catalog": [4],
+  "products_removed_from_catalog": ["4"],
   "products_removed_from_quote": [ProductInterface]
 }
 ```
@@ -983,7 +1011,7 @@ An error indicating that an operation was attempted on a negotiable quote in an 
 #### Example
 
 ```json
-{"message": "abc123"}
+{"message": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -1023,7 +1051,7 @@ Defines the payment method to be applied to the negotiable quote.
 ```json
 {
   "code": "abc123",
-  "purchase_order_number": "abc123"
+  "purchase_order_number": "xyz789"
 }
 ```
 
@@ -1046,7 +1074,7 @@ Contains a reference document link for a negotiable quote template.
 
 ```json
 {
-  "document_identifier": "xyz789",
+  "document_identifier": "abc123",
   "document_name": "xyz789",
   "link_id": "4",
   "reference_document_url": "xyz789"
@@ -1087,22 +1115,22 @@ Contains a reference document link for a negotiable quote template.
 ```json
 {
   "available_shipping_methods": [AvailableShippingMethod],
-  "city": "xyz789",
+  "city": "abc123",
   "company": "abc123",
   "company_address_id": "4",
   "country": NegotiableQuoteAddressCountry,
   "custom_attributes": [AttributeValueInterface],
-  "customer_address_uid": 4,
+  "customer_address_uid": "4",
   "fax": "xyz789",
-  "firstname": "abc123",
+  "firstname": "xyz789",
   "lastname": "abc123",
-  "middlename": "xyz789",
-  "postcode": "abc123",
-  "prefix": "abc123",
+  "middlename": "abc123",
+  "postcode": "xyz789",
+  "prefix": "xyz789",
   "region": NegotiableQuoteAddressRegion,
   "selected_shipping_method": SelectedShippingMethod,
   "street": ["abc123"],
-  "suffix": "abc123",
+  "suffix": "xyz789",
   "telephone": "abc123",
   "uid": "4",
   "vat_id": "abc123"
@@ -1129,7 +1157,7 @@ Defines shipping addresses for the negotiable quote.
 ```json
 {
   "address": NegotiableQuoteAddressInput,
-  "company_address_id": "4",
+  "company_address_id": 4,
   "customer_address_uid": "4",
   "customer_notes": "abc123"
 }
@@ -1236,28 +1264,28 @@ Contains details about a negotiable quote template.
 {
   "buyer": NegotiableQuoteUser,
   "comments": [NegotiableQuoteComment],
-  "created_at": "abc123",
+  "created_at": "xyz789",
   "created_by": "abc123",
-  "expiration_date": "xyz789",
+  "expiration_date": "abc123",
   "history": [NegotiableQuoteHistoryEntry],
   "historyV2": [NegotiableQuoteTemplateHistoryEntry],
   "is_min_max_qty_used": false,
-  "is_virtual": false,
+  "is_virtual": true,
   "items": [CartItemInterface],
-  "max_order_commitment": 987,
+  "max_order_commitment": 123,
   "min_order_commitment": 987,
-  "name": "xyz789",
+  "name": "abc123",
   "notifications": [QuoteTemplateNotificationMessage],
   "prices": CartPrices,
   "reference_document_links": [
     NegotiableQuoteReferenceDocumentLink
   ],
-  "sales_rep_name": "abc123",
+  "sales_rep_name": "xyz789",
   "shipping_addresses": [NegotiableQuoteShippingAddress],
-  "status": "abc123",
-  "template_id": 4,
+  "status": "xyz789",
+  "template_id": "4",
   "total_quantity": 123.45,
-  "uid": 4,
+  "uid": "4",
   "updated_at": "xyz789"
 }
 ```
@@ -1322,25 +1350,25 @@ Contains data for a negotiable quote template in a grid.
 {
   "activated_at": "xyz789",
   "company_name": "abc123",
-  "created_at": "abc123",
-  "created_by": "abc123",
+  "created_at": "xyz789",
+  "created_by": "xyz789",
   "expiration_date": "xyz789",
-  "is_min_max_qty_used": false,
+  "is_min_max_qty_used": true,
   "last_ordered_at": "xyz789",
   "last_shared_at": "xyz789",
-  "max_order_commitment": 123,
+  "max_order_commitment": 987,
   "min_negotiated_grand_total": 123.45,
   "min_order_commitment": 123,
   "name": "xyz789",
   "orders_placed": 987,
   "prices": CartPrices,
-  "sales_rep_name": "xyz789",
-  "state": "abc123",
-  "status": "xyz789",
-  "submitted_by": "abc123",
-  "template_id": 4,
+  "sales_rep_name": "abc123",
+  "state": "xyz789",
+  "status": "abc123",
+  "submitted_by": "xyz789",
+  "template_id": "4",
   "uid": 4,
-  "updated_at": "xyz789"
+  "updated_at": "abc123"
 }
 ```
 
@@ -1398,7 +1426,7 @@ Contains details about a change for a negotiable quote template.
   "change_type": "CREATED",
   "changes": NegotiableQuoteTemplateHistoryChanges,
   "created_at": "abc123",
-  "uid": "4"
+  "uid": 4
 }
 ```
 
@@ -1419,8 +1447,8 @@ Lists a new status change applied to a negotiable quote template and the previou
 
 ```json
 {
-  "new_status": "abc123",
-  "old_status": "abc123"
+  "new_status": "xyz789",
+  "old_status": "xyz789"
 }
 ```
 
@@ -1460,7 +1488,7 @@ Specifies the updated quantity of an item.
 #### Example
 
 ```json
-{"item_id": 4, "max_qty": 123.45, "min_qty": 123.45, "quantity": 987.65}
+{"item_id": 4, "max_qty": 987.65, "min_qty": 987.65, "quantity": 123.45}
 ```
 
 <HorizontalLine />
@@ -1483,9 +1511,9 @@ Defines the reference document link to add to a negotiable quote template.
 ```json
 {
   "document_identifier": "xyz789",
-  "document_name": "abc123",
+  "document_name": "xyz789",
   "link_id": 4,
-  "reference_document_url": "xyz789"
+  "reference_document_url": "abc123"
 }
 ```
 
@@ -1509,8 +1537,8 @@ Defines shipping addresses for the negotiable quote template.
 ```json
 {
   "address": NegotiableQuoteAddressInput,
-  "company_address_id": 4,
-  "customer_address_uid": "4",
+  "company_address_id": "4",
+  "customer_address_uid": 4,
   "customer_notes": "abc123"
 }
 ```
@@ -1614,7 +1642,7 @@ Contains details about a successful operation on a negotiable quote.
 #### Example
 
 ```json
-{"quote_uid": "4"}
+{"quote_uid": 4}
 ```
 
 <HorizontalLine />
@@ -1634,8 +1662,8 @@ A limited view of a Buyer or Seller in the negotiable quote process.
 
 ```json
 {
-  "firstname": "abc123",
-  "lastname": "xyz789"
+  "firstname": "xyz789",
+  "lastname": "abc123"
 }
 ```
 
@@ -1681,10 +1709,7 @@ Contains an error message when an invalid UID was specified.
 #### Example
 
 ```json
-{
-  "message": "abc123",
-  "uid": "4"
-}
+{"message": "abc123", "uid": 4}
 ```
 
 <HorizontalLine />
@@ -1705,7 +1730,7 @@ Error wrapper describing the nomination state of a cart item.
 ```json
 {
   "code": "UNKNOWN_SOURCE",
-  "message": "xyz789"
+  "message": "abc123"
 }
 ```
 
@@ -1747,7 +1772,7 @@ A single cart item's source nomination.
 
 ```json
 {
-  "cart_item_uid": "4",
+  "cart_item_uid": 4,
   "source_code": "abc123"
 }
 ```
@@ -1784,6 +1809,32 @@ A single cart item's source nomination.
 
 ```json
 ""UNKNOWN_NUMERIC_OPERATOR""
+```
+
+<HorizontalLine />
+
+### OauthAuthorization
+
+A standing authorization a shopper granted to a third-party OAuth2 client
+
+#### Fields
+
+| Field Name | Description |
+|------------|-------------|
+| `client_id` - [`String`](/reference/graphql/saas/types-q-s.md#string) | Opaque identifier of the authorized client |
+| `client_name` - [`String`](/reference/graphql/saas/types-q-s.md#string) | Human-readable name of the authorized client |
+| `granted_at` - [`String`](/reference/graphql/saas/types-q-s.md#string) | When the authorization was granted |
+| `scopes` - [`[String]`](/reference/graphql/saas/types-q-s.md#string) | Scopes the shopper granted to the client |
+
+#### Example
+
+```json
+{
+  "client_id": "abc123",
+  "client_name": "xyz789",
+  "granted_at": "xyz789",
+  "scopes": ["abc123"]
+}
 ```
 
 <HorizontalLine />
@@ -1825,7 +1876,7 @@ A custom fee applied to the cart by an out-of-process webhook.
 
 ```json
 {
-  "backend_integration_url": "abc123",
+  "backend_integration_url": "xyz789",
   "custom_config": [CustomConfigKeyValue]
 }
 ```
@@ -1949,18 +2000,18 @@ Contains detailed information about an order's billing and shipping addresses.
 ```json
 {
   "city": "abc123",
-  "company": "xyz789",
+  "company": "abc123",
   "company_address_id": 4,
   "country_code": "AF",
   "custom_attributesV2": [AttributeValueInterface],
-  "fax": "abc123",
+  "fax": "xyz789",
   "firstname": "xyz789",
   "lastname": "abc123",
-  "middlename": "xyz789",
-  "postcode": "xyz789",
-  "prefix": "abc123",
-  "region": "xyz789",
-  "region_id": "4",
+  "middlename": "abc123",
+  "postcode": "abc123",
+  "prefix": "xyz789",
+  "region": "abc123",
+  "region_id": 4,
   "street": ["abc123"],
   "suffix": "xyz789",
   "telephone": "xyz789",
@@ -1993,7 +2044,7 @@ Aggregated sales totals across every order in an order-edit chain.
 ```json
 {
   "grand_total": Money,
-  "order_count": 987,
+  "order_count": 123,
   "subtotal": Money,
   "total_canceled": Money,
   "total_discounted": Money,
@@ -2022,10 +2073,10 @@ Aggregated sales totals across every order in an order-edit chain.
 
 ```json
 {
-  "firstname": "xyz789",
-  "lastname": "abc123",
+  "firstname": "abc123",
+  "lastname": "xyz789",
   "middlename": "xyz789",
-  "prefix": "xyz789",
+  "prefix": "abc123",
   "suffix": "xyz789"
 }
 ```
@@ -2069,26 +2120,26 @@ Aggregated sales totals across every order in an order-edit chain.
 {
   "custom_attributes": [CustomAttribute],
   "discounts": [Discount],
-  "eligible_for_return": true,
+  "eligible_for_return": false,
   "entered_options": [OrderItemOption],
   "free_gift_label": "abc123",
   "gift_message": GiftMessage,
   "gift_wrapping": GiftWrapping,
-  "id": 4,
+  "id": "4",
   "prices": OrderItemPrices,
   "product": ProductInterface,
   "product_name": "xyz789",
   "product_sale_price": Money,
   "product_sku": "xyz789",
-  "product_type": "abc123",
-  "product_url_key": "xyz789",
-  "quantity_canceled": 123.45,
+  "product_type": "xyz789",
+  "product_url_key": "abc123",
+  "quantity_canceled": 987.65,
   "quantity_invoiced": 987.65,
   "quantity_ordered": 987.65,
-  "quantity_refunded": 987.65,
-  "quantity_return_requested": 987.65,
-  "quantity_returned": 123.45,
-  "quantity_shipped": 123.45,
+  "quantity_refunded": 123.45,
+  "quantity_return_requested": 123.45,
+  "quantity_returned": 987.65,
+  "quantity_shipped": 987.65,
   "selected_options": [OrderItemOption],
   "status": "abc123"
 }
@@ -2145,7 +2196,7 @@ Order item details.
 {
   "custom_attributes": [CustomAttribute],
   "discounts": [Discount],
-  "eligible_for_return": false,
+  "eligible_for_return": true,
   "entered_options": [OrderItemOption],
   "free_gift_label": "abc123",
   "gift_message": GiftMessage,
@@ -2153,20 +2204,20 @@ Order item details.
   "id": 4,
   "prices": OrderItemPrices,
   "product": ProductInterface,
-  "product_name": "abc123",
+  "product_name": "xyz789",
   "product_sale_price": Money,
-  "product_sku": "abc123",
-  "product_type": "abc123",
+  "product_sku": "xyz789",
+  "product_type": "xyz789",
   "product_url_key": "abc123",
-  "quantity_canceled": 123.45,
-  "quantity_invoiced": 123.45,
+  "quantity_canceled": 987.65,
+  "quantity_invoiced": 987.65,
   "quantity_ordered": 987.65,
-  "quantity_refunded": 123.45,
-  "quantity_return_requested": 123.45,
-  "quantity_returned": 987.65,
+  "quantity_refunded": 987.65,
+  "quantity_return_requested": 987.65,
+  "quantity_returned": 123.45,
   "quantity_shipped": 987.65,
   "selected_options": [OrderItemOption],
-  "status": "xyz789"
+  "status": "abc123"
 }
 ```
 
@@ -2188,7 +2239,7 @@ Represents order item options like selected or entered.
 ```json
 {
   "label": "xyz789",
-  "value": "xyz789"
+  "value": "abc123"
 }
 ```
 
@@ -2384,7 +2435,7 @@ Result of payByLinkCart.
 #### Example
 
 ```json
-{"masked_cart_id": "abc123"}
+{"masked_cart_id": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -2404,8 +2455,8 @@ Defines the payment attribute.
 
 ```json
 {
-  "key": "abc123",
-  "value": "abc123"
+  "key": "xyz789",
+  "value": "xyz789"
 }
 ```
 
@@ -2440,12 +2491,12 @@ Contains payment fields that are common to all types of payment methods.
 
 ```json
 {
-  "code": "xyz789",
+  "code": "abc123",
   "is_visible": true,
   "payment_intent": "xyz789",
   "sdk_params": [SDKParams],
   "sort_order": "abc123",
-  "title": "abc123"
+  "title": "xyz789"
 }
 ```
 
@@ -2555,10 +2606,10 @@ Contains the payment order details
 
 ```json
 {
-  "id": "abc123",
+  "id": "xyz789",
   "mp_order_id": "xyz789",
   "payment_source_details": PaymentSourceDetails,
-  "status": "xyz789"
+  "status": "abc123"
 }
 ```
 
@@ -2580,6 +2631,24 @@ Contains the payment order details
   "code": "abc123",
   "params": [SDKParams]
 }
+```
+
+<HorizontalLine />
+
+### PaymentServicesStorefrontLogInput
+
+A single Payment Services storefront log entry
+
+#### Input Fields
+
+| Input Field | Description |
+|-------------|-------------|
+| `message` - [`String!`](/reference/graphql/saas/types-q-s.md#string) | Log message, max 2048 characters |
+
+#### Example
+
+```json
+{"message": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -2704,7 +2773,7 @@ Contains attributes specific to tangible products.
 #### Example
 
 ```json
-{"weight": 987.65}
+{"weight": 123.45}
 ```
 
 <HorizontalLine />
@@ -2740,12 +2809,12 @@ Defines Pickup Location information.
   "city": "abc123",
   "contact_name": "abc123",
   "country_id": "abc123",
-  "description": "abc123",
+  "description": "xyz789",
   "email": "abc123",
   "fax": "abc123",
   "latitude": 987.65,
-  "longitude": 987.65,
-  "name": "xyz789",
+  "longitude": 123.45,
+  "name": "abc123",
   "phone": "abc123",
   "pickup_location_code": "abc123",
   "postcode": "abc123",
@@ -2939,7 +3008,7 @@ An error encountered while placing an order.
 ```json
 {
   "code": "CART_NOT_FOUND",
-  "message": "xyz789"
+  "message": "abc123"
 }
 ```
 
@@ -3054,7 +3123,7 @@ Specifies the quote to be converted to a purchase order.
 #### Example
 
 ```json
-{"cart_id": "abc123"}
+{"cart_id": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -3136,7 +3205,7 @@ Can be used to retrieve the main price details in case of bundle product
 {
   "discount_percentage": 123.45,
   "main_final_price": 987.65,
-  "main_price": 987.65
+  "main_price": 123.45
 }
 ```
 
@@ -3216,7 +3285,7 @@ Input to identify a product by SKU for a price alert subscription.
 #### Example
 
 ```json
-{"sku": "abc123"}
+{"sku": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -3234,7 +3303,7 @@ Input to identify a product by SKU for a stock alert subscription.
 #### Example
 
 ```json
-{"sku": "xyz789"}
+{"sku": "abc123"}
 ```
 
 <HorizontalLine />
@@ -3253,7 +3322,7 @@ Response returned after a product alert subscribe or unsubscribe mutation.
 #### Example
 
 ```json
-{"message": "abc123", "success": true}
+{"message": "abc123", "success": false}
 ```
 
 <HorizontalLine />
@@ -3273,7 +3342,7 @@ Contains a product attribute code and value.
 
 ```json
 {
-  "code": "abc123",
+  "code": "xyz789",
   "value": "abc123"
 }
 ```
@@ -3297,7 +3366,7 @@ Contains a product attribute code and value.
 {
   "attribute_type": "xyz789",
   "code": "4",
-  "url": "xyz789",
+  "url": "abc123",
   "value": "abc123"
 }
 ```
@@ -3340,7 +3409,7 @@ Contains the discount applied to a product price.
 #### Example
 
 ```json
-{"amount_off": 987.65, "percent_off": 987.65}
+{"amount_off": 123.45, "percent_off": 987.65}
 ```
 
 <HorizontalLine />
@@ -3364,9 +3433,9 @@ Contains product image information, including the image URL and label.
 ```json
 {
   "disabled": false,
-  "label": "xyz789",
-  "position": 987,
-  "types": ["abc123"],
+  "label": "abc123",
+  "position": 123,
+  "types": ["xyz789"],
   "url": "abc123"
 }
 ```
@@ -3475,34 +3544,34 @@ Contains fields that are common to all types of products.
 
 ```json
 {
-  "canonical_url": "abc123",
+  "canonical_url": "xyz789",
   "categories": [CategoryInterface],
   "country_of_manufacture": "abc123",
   "crosssell_products": [ProductInterface],
   "custom_attributesV2": ProductCustomAttributes,
   "description": ComplexTextValue,
-  "gift_message_available": false,
+  "gift_message_available": true,
   "gift_wrapping_available": true,
   "gift_wrapping_price": Money,
   "image": ProductImage,
-  "is_returnable": "xyz789",
-  "manufacturer": 987,
-  "max_sale_qty": 987.65,
+  "is_returnable": "abc123",
+  "manufacturer": 123,
+  "max_sale_qty": 123.45,
   "media_gallery": [MediaGalleryInterface],
-  "meta_description": "xyz789",
+  "meta_description": "abc123",
   "meta_keyword": "abc123",
-  "meta_title": "xyz789",
-  "min_sale_qty": 987.65,
+  "meta_title": "abc123",
+  "min_sale_qty": 123.45,
   "name": "abc123",
   "new_from_date": "abc123",
   "new_to_date": "xyz789",
   "only_x_left_in_stock": 123.45,
-  "options_container": "abc123",
+  "options_container": "xyz789",
   "price_range": PriceRange,
   "price_tiers": [TierPrice],
   "product_links": [ProductLinksInterface],
-  "quantity": 123.45,
-  "rating_summary": 987.65,
+  "quantity": 987.65,
+  "rating_summary": 123.45,
   "related_products": [ProductInterface],
   "review_count": 987,
   "reviews": ProductReviews,
@@ -3512,11 +3581,11 @@ Contains fields that are common to all types of products.
   "special_price": 123.45,
   "special_to_date": "abc123",
   "stock_status": "IN_STOCK",
-  "swatch_image": "abc123",
+  "swatch_image": "xyz789",
   "thumbnail": ProductImage,
-  "uid": 4,
+  "uid": "4",
   "upsell_products": [ProductInterface],
-  "url_key": "xyz789"
+  "url_key": "abc123"
 }
 ```
 
@@ -3541,10 +3610,10 @@ An implementation of `ProductLinksInterface`.
 ```json
 {
   "link_type": "abc123",
-  "linked_product_sku": "abc123",
-  "linked_product_type": "abc123",
+  "linked_product_sku": "xyz789",
+  "linked_product_type": "xyz789",
   "position": 123,
-  "sku": "abc123"
+  "sku": "xyz789"
 }
 ```
 
@@ -3575,10 +3644,10 @@ Contains information about linked products, including the link type and product 
 ```json
 {
   "link_type": "xyz789",
-  "linked_product_sku": "xyz789",
+  "linked_product_sku": "abc123",
   "linked_product_type": "xyz789",
-  "position": 123,
-  "sku": "abc123"
+  "position": 987,
+  "sku": "xyz789"
 }
 ```
 
@@ -3601,7 +3670,7 @@ Contains basic information about the image asset.
 ```json
 {
   "asset_id": "xyz789",
-  "media_type": "abc123",
+  "media_type": "xyz789",
   "media_url": "xyz789"
 }
 ```
@@ -3625,7 +3694,7 @@ Contains basic information about the video asset.
 ```json
 {
   "media_type": "xyz789",
-  "video_asset_id": "abc123",
+  "video_asset_id": "xyz789",
   "video_media_url": "abc123"
 }
 ```
@@ -3651,12 +3720,12 @@ Contains a link to a video file and basic information about the video.
 
 ```json
 {
-  "media_type": "abc123",
-  "video_description": "xyz789",
-  "video_metadata": "abc123",
-  "video_provider": "xyz789",
-  "video_title": "abc123",
-  "video_url": "xyz789"
+  "media_type": "xyz789",
+  "video_description": "abc123",
+  "video_metadata": "xyz789",
+  "video_provider": "abc123",
+  "video_title": "xyz789",
+  "video_url": "abc123"
 }
 ```
 
@@ -3708,13 +3777,13 @@ Contains details of a product review.
 
 ```json
 {
-  "average_rating": 123.45,
-  "created_at": "abc123",
+  "average_rating": 987.65,
+  "created_at": "xyz789",
   "nickname": "xyz789",
   "product": ProductInterface,
   "ratings_breakdown": [ProductReviewRating],
   "summary": "xyz789",
-  "text": "xyz789"
+  "text": "abc123"
 }
 ```
 
@@ -3754,7 +3823,7 @@ Contains data about a single aspect of a product review.
 #### Example
 
 ```json
-{"count": 987, "value": 987}
+{"count": 123, "value": 123}
 ```
 
 <HorizontalLine />
@@ -3797,8 +3866,8 @@ Contains details about a single aspect of a product review.
 
 ```json
 {
-  "id": "xyz789",
-  "name": "abc123",
+  "id": "abc123",
+  "name": "xyz789",
   "values": [ProductReviewRatingValueMetadata]
 }
 ```
@@ -3862,8 +3931,8 @@ Review and rating vote statistics of a product in the requested store.
 
 ```json
 {
-  "rating_summary": 123.45,
-  "rating_votes_count": 987,
+  "rating_summary": 987.65,
+  "rating_votes_count": 123,
   "ratings_distribution": [ProductReviewRatingBucket],
   "review_count": 987
 }
@@ -3964,7 +4033,7 @@ Contains the output of a `productSearch` query
   "facets": [Aggregation],
   "items": [ProductSearchItem],
   "page_info": SearchResultPageInfo,
-  "related_terms": ["xyz789"],
+  "related_terms": ["abc123"],
   "suggestions": ["xyz789"],
   "total_count": 123,
   "warnings": [ProductSearchWarning]
@@ -4054,9 +4123,9 @@ Contains information about a product video.
 {
   "disabled": true,
   "label": "abc123",
-  "position": 123,
+  "position": 987,
   "types": ["abc123"],
-  "url": "xyz789",
+  "url": "abc123",
   "video_content": ProductMediaGalleryEntriesVideoContent
 }
 ```
@@ -4108,29 +4177,29 @@ Defines the product fields available to the SimpleProductView and ComplexProduct
 ```json
 {
   "addToCartAllowed": true,
-  "inStock": true,
-  "lowStock": false,
+  "inStock": false,
+  "lowStock": true,
   "attributes": [ProductViewAttribute],
-  "description": "xyz789",
-  "id": 4,
+  "description": "abc123",
+  "id": "4",
   "images": [ProductViewImage],
   "videos": [ProductViewVideo],
   "gallery": [ProductViewImage],
   "lastModifiedAt": "2007-12-03T10:15:30Z",
-  "metaDescription": "abc123",
-  "metaKeyword": "abc123",
-  "metaTitle": "xyz789",
+  "metaDescription": "xyz789",
+  "metaKeyword": "xyz789",
+  "metaTitle": "abc123",
   "name": "xyz789",
-  "shortDescription": "xyz789",
+  "shortDescription": "abc123",
   "inputOptions": [ProductViewInputOption],
   "sku": "xyz789",
-  "externalId": "abc123",
+  "externalId": "xyz789",
   "externalIds": [ExternalId],
-  "url": "xyz789",
+  "url": "abc123",
   "urlKey": "abc123",
   "links": [ProductViewLink],
-  "queryType": "xyz789",
-  "visibility": "abc123"
+  "queryType": "abc123",
+  "visibility": "xyz789"
 }
 ```
 
@@ -4153,8 +4222,8 @@ A container for customer-defined attributes that are displayed the storefront.
 
 ```json
 {
-  "label": "xyz789",
-  "name": "xyz789",
+  "label": "abc123",
+  "name": "abc123",
   "roles": ["xyz789"],
   "value": {}
 }
@@ -4366,8 +4435,8 @@ Contains details about a product image.
 ```json
 {
   "label": "abc123",
-  "roles": ["xyz789"],
-  "url": "xyz789"
+  "roles": ["abc123"],
+  "url": "abc123"
 }
 ```
 
@@ -4397,11 +4466,11 @@ Product options provide a way to configure products by making selections of part
 ```json
 {
   "id": "4",
-  "title": "xyz789",
-  "required": true,
+  "title": "abc123",
+  "required": false,
   "type": "xyz789",
   "markupAmount": 987.65,
-  "suffix": "xyz789",
+  "suffix": "abc123",
   "sortOrder": 987,
   "range": ProductViewInputOptionRange,
   "imageSize": ProductViewInputOptionImageSize,
@@ -4425,7 +4494,7 @@ Dimensions of the image associated with the input option.
 #### Example
 
 ```json
-{"width": 123, "height": 987}
+{"width": 987, "height": 123}
 ```
 
 <HorizontalLine />
@@ -4527,10 +4596,10 @@ Product options provide a way to configure products by making selections of part
 
 ```json
 {
-  "id": "4",
-  "multi": true,
+  "id": 4,
+  "multi": false,
   "required": true,
-  "title": "abc123",
+  "title": "xyz789",
   "values": [ProductViewOptionValue]
 }
 ```
@@ -4561,7 +4630,7 @@ Defines the product fields available to the ProductViewOptionValueProduct and Pr
 
 ```json
 {
-  "id": "4",
+  "id": 4,
   "title": "abc123",
   "inStock": true
 }
@@ -4585,9 +4654,9 @@ An implementation of ProductViewOptionValue for configuration values.
 
 ```json
 {
-  "id": 4,
+  "id": "4",
   "title": "abc123",
-  "inStock": true
+  "inStock": false
 }
 ```
 
@@ -4616,10 +4685,10 @@ An implementation of ProductViewOptionValue that adds details about a simple pro
   "id": 4,
   "isDefault": true,
   "product": SimpleProductView,
-  "quantity": 987.65,
-  "canEditQuantity": true,
-  "title": "abc123",
-  "inStock": false
+  "quantity": 123.45,
+  "canEditQuantity": false,
+  "title": "xyz789",
+  "inStock": true
 }
 ```
 
@@ -4643,11 +4712,11 @@ An implementation of ProductViewOptionValueSwatch for swatches.
 
 ```json
 {
-  "id": "4",
+  "id": 4,
   "title": "abc123",
   "type": "TEXT",
-  "value": "abc123",
-  "inStock": false
+  "value": "xyz789",
+  "inStock": true
 }
 ```
 
@@ -4772,7 +4841,7 @@ Minimum quantity (inclusive) required to activate this tier price. For example, 
 #### Example
 
 ```json
-{"gte": 123.45, "lt": 987.65}
+{"gte": 987.65, "lt": 987.65}
 ```
 
 <HorizontalLine />
@@ -4792,7 +4861,7 @@ Represents a product variant.
 
 ```json
 {
-  "selections": ["xyz789"],
+  "selections": ["abc123"],
   "product": ProductView
 }
 ```
@@ -4815,7 +4884,7 @@ Represents the results of a product variant search.
 ```json
 {
   "variants": [ProductViewVariant],
-  "cursor": "xyz789"
+  "cursor": "abc123"
 }
 ```
 
@@ -4841,7 +4910,7 @@ Contains details about a product video. For example, a video of the product bein
   "preview": ProductViewImage,
   "url": "abc123",
   "description": "xyz789",
-  "title": "xyz789"
+  "title": "abc123"
 }
 ```
 
@@ -4883,7 +4952,7 @@ Contains error details for a failed public requisition list operation.
 #### Example
 
 ```json
-{"code": "NOT_PUBLIC", "message": "abc123"}
+{"code": "NOT_PUBLIC", "message": "xyz789"}
 ```
 
 <HorizontalLine />
@@ -4966,15 +5035,15 @@ Contains details about a purchase order.
   "approval_flow": [PurchaseOrderRuleApprovalFlow],
   "available_actions": ["REJECT"],
   "comments": [PurchaseOrderComment],
-  "created_at": "xyz789",
+  "created_at": "abc123",
   "created_by": Customer,
   "history_log": [PurchaseOrderHistoryItem],
-  "number": "xyz789",
+  "number": "abc123",
   "order": CustomerOrder,
   "quote": Cart,
   "status": "PENDING",
   "uid": "4",
-  "updated_at": "abc123"
+  "updated_at": "xyz789"
 }
 ```
 
@@ -5014,7 +5083,7 @@ Contains details about a failed action.
 #### Example
 
 ```json
-{"message": "abc123", "type": "NOT_FOUND"}
+{"message": "xyz789", "type": "NOT_FOUND"}
 ```
 
 <HorizontalLine />
@@ -5037,9 +5106,9 @@ Contains details about a single event in the approval flow of the purchase order
 
 ```json
 {
-  "message": "abc123",
+  "message": "xyz789",
   "name": "xyz789",
-  "role": "xyz789",
+  "role": "abc123",
   "status": "PENDING",
   "updated_at": "xyz789"
 }
@@ -5093,8 +5162,8 @@ Contains details about a purchase order approval rule.
   "condition": PurchaseOrderApprovalRuleConditionInterface,
   "created_at": "xyz789",
   "created_by": "abc123",
-  "description": "xyz789",
-  "name": "abc123",
+  "description": "abc123",
+  "name": "xyz789",
   "status": "ENABLED",
   "uid": "4",
   "updated_at": "abc123"
@@ -5211,10 +5280,10 @@ Defines a new purchase order approval rule.
 
 ```json
 {
-  "applies_to": [4],
-  "approvers": [4],
+  "applies_to": ["4"],
+  "approvers": ["4"],
   "condition": CreatePurchaseOrderApprovalRuleConditionInput,
-  "description": "abc123",
+  "description": "xyz789",
   "name": "xyz789",
   "status": "ENABLED"
 }
@@ -5323,9 +5392,9 @@ Contains details about a comment.
 ```json
 {
   "author": Customer,
-  "created_at": "xyz789",
+  "created_at": "abc123",
   "text": "xyz789",
-  "uid": 4
+  "uid": "4"
 }
 ```
 
@@ -5368,10 +5437,10 @@ Contains details about a status change.
 
 ```json
 {
-  "activity": "xyz789",
-  "created_at": "xyz789",
+  "activity": "abc123",
+  "created_at": "abc123",
   "message": "abc123",
-  "uid": "4"
+  "uid": 4
 }
 ```
 
@@ -5393,7 +5462,7 @@ Contains details about approval roles applied to the purchase order and status c
 ```json
 {
   "events": [PurchaseOrderApprovalFlowEvent],
-  "rule_name": "xyz789"
+  "rule_name": "abc123"
 }
 ```
 
@@ -5507,7 +5576,7 @@ Defines the criteria to use to filter the list of purchase orders.
 {
   "company_purchase_orders": false,
   "created_date": FilterRangeTypeInput,
-  "my_approvals": false,
+  "my_approvals": true,
   "require_my_approval": false,
   "status": "PENDING"
 }
