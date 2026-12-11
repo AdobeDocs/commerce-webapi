@@ -2359,6 +2359,58 @@
         "possibleTypes": null
       },
       {
+        "kind": "INPUT_OBJECT",
+        "name": "AppendPaymentServicesStorefrontLogsInput",
+        "description": "Input for appending Payment Services storefront log entries",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "entries",
+            "description": "Log entries to append, max 10 entries per request",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "PaymentServicesStorefrontLogInput",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "AppendPaymentServicesStorefrontLogsOutput",
+        "description": "Output for appendPaymentServicesStorefrontLogs mutation",
+        "fields": [
+          {
+            "name": "success",
+            "description": "Indicates whether the log entries were successfully appended",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "OBJECT",
         "name": "ApplePayConfig",
         "description": "",
@@ -15883,6 +15935,16 @@
                 "name": "String",
                 "ofType": null
               }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "config",
+            "description": "Optional company configuration applied after the company is created. Available only when company configuration on storefront registration is allowed.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UpdateCompanyConfigInput",
+              "ofType": null
             },
             "defaultValue": null
           },
@@ -42905,6 +42967,120 @@
         "possibleTypes": null
       },
       {
+        "kind": "INPUT_OBJECT",
+        "name": "IssueOauthAuthorizationCodeInput",
+        "description": "The OAuth 2.0 authorization request parameters received by the sign-in page",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "client_id",
+            "description": "Client identifier",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "code_challenge",
+            "description": "PKCE code challenge",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "code_challenge_method",
+            "description": "PKCE code challenge method, must be S256",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "redirect_uri",
+            "description": "Redirect URI, must exactly match one registered for the client",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "scope",
+            "description": "Space-separated scopes requested by the client",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "state",
+            "description": "Opaque client value returned unchanged in the redirect",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "IssueOauthAuthorizationCodeOutput",
+        "description": "Result of issuing an authorization code",
+        "fields": [
+          {
+            "name": "redirect_url",
+            "description": "The client redirect URI with code (or error), state and iss; the storefront must navigate the browser to it",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "OBJECT",
         "name": "ItemNote",
         "description": "The note object for quote line item.",
@@ -43554,6 +43730,18 @@
         "description": "",
         "fields": [
           {
+            "name": "position",
+            "description": "The position of the logo for the PayPal Pay Later messaging",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "type",
             "description": "The type of logo for the PayPal Pay Later messaging",
             "args": [],
@@ -43595,6 +43783,65 @@
             "type": {
               "kind": "OBJECT",
               "name": "MessageStyleLogo",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "text",
+            "description": "The message text",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "MessageStyleText",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "MessageStyleText",
+        "description": "",
+        "fields": [
+          {
+            "name": "align",
+            "description": "The alignment of the text",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "color",
+            "description": "The color of the text",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "size",
+            "description": "The size of the text in pixels",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
               "ofType": null
             },
             "isDeprecated": false,
@@ -44470,6 +44717,33 @@
             "type": {
               "kind": "OBJECT",
               "name": "AddWishlistItemsToCartOutput",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "appendPaymentServicesStorefrontLogs",
+            "description": "Appends Payment Services storefront log entries to the Commerce server log",
+            "args": [
+              {
+                "name": "logs",
+                "description": "Storefront log entries to append",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "AppendPaymentServicesStorefrontLogsInput",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "AppendPaymentServicesStorefrontLogsOutput",
               "ofType": null
             },
             "isDeprecated": false,
@@ -46419,6 +46693,33 @@
             "deprecationReason": null
           },
           {
+            "name": "issueOauthAuthorizationCode",
+            "description": "Issue an OAuth 2.0 authorization code for the signed-in customer and return the redirect URL back to the client",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "IssueOauthAuthorizationCodeInput",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "IssueOauthAuthorizationCodeOutput",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "mergeCarts",
             "description": "Transfer the contents of a guest cart into the cart of a logged-in customer.",
             "args": [
@@ -47578,6 +47879,33 @@
             "type": {
               "kind": "OBJECT",
               "name": "RevokeCustomerTokenOutput",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "revokeOauthAuthorization",
+            "description": "Revoke a previously granted app",
+            "args": [
+              {
+                "name": "client_id",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "RevokeOauthAuthorizationOutput",
               "ofType": null
             },
             "isDeprecated": false,
@@ -53795,6 +54123,69 @@
       },
       {
         "kind": "OBJECT",
+        "name": "OauthAuthorization",
+        "description": "A standing authorization a shopper granted to a third-party OAuth2 client",
+        "fields": [
+          {
+            "name": "client_id",
+            "description": "Opaque identifier of the authorized client",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "client_name",
+            "description": "Human-readable name of the authorized client",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "granted_at",
+            "description": "When the authorization was granted",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "scopes",
+            "description": "Scopes the shopper granted to the client",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "OopeCustomFee",
         "description": "A custom fee applied to the cart by an out-of-process webhook.",
         "fields": [
@@ -56623,6 +57014,31 @@
         ],
         "inputFields": null,
         "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "PaymentServicesStorefrontLogInput",
+        "description": "A single Payment Services storefront log entry",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "message",
+            "description": "Log message, max 2048 characters",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
         "enumValues": null,
         "possibleTypes": null
       },
@@ -65419,6 +65835,22 @@
             "deprecationReason": null
           },
           {
+            "name": "customerOauthAuthorizations",
+            "description": "Third-party apps this shopper has authorized",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "OauthAuthorization",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "customerPaymentTokens",
             "description": "Return a list of customer payment tokens stored in the vault.",
             "args": [],
@@ -71139,6 +71571,33 @@
           {
             "name": "result",
             "description": "The result of a request to revoke a customer token.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "RevokeOauthAuthorizationOutput",
+        "description": "Result of revoking an authorization",
+        "fields": [
+          {
+            "name": "result",
+            "description": "True if an authorization existed for the client and was revoked, false if there was nothing to revoke",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -77856,6 +78315,22 @@
           {
             "name": "allow_company_registration",
             "description": "Indicates if company registration is allowed",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "allow_config_update_on_company_registration",
+            "description": "Indicates if the createCompany mutation accepts the `config` input (for example, enabling the company address book) during storefront company registration.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
