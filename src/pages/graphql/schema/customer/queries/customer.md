@@ -648,6 +648,56 @@ The following example uses the `search` filter to return orders matching a term 
 }
 ```
 
+### Retrieve order status codes
+
+<Fragment src="/_includes/graphql/order-status-code.md"/>
+
+The following example retrieves order status codes for the logged-in customer's orders.
+
+**Request:**
+
+```graphql
+{
+  customer {
+    orders(pageSize: 2) {
+      items {
+        number
+        order_date
+        status
+        status_code
+      }
+    }
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "customer": {
+      "orders": {
+        "items": [
+          {
+            "number": "000000001",
+            "order_date": "2020-11-14 22:25:48",
+            "status": "Complete",
+            "status_code": "complete"
+          },
+          {
+            "number": "000000002",
+            "order_date": "2020-11-15 10:12:03",
+            "status": "On Hold",
+            "status_code": "holded"
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ### Retrieve the store credit history
 
 The following example returns the store credit history for the logged-in user.
