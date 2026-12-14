@@ -18,7 +18,7 @@ Contains tax item details.
 {
   "amount": Money,
   "rate": 123.45,
-  "title": "abc123"
+  "title": "xyz789"
 }
 ```
 
@@ -53,7 +53,7 @@ Contains tax item details.
 #### Example
 
 ```json
-{"value": "xyz789"}
+{"value": "abc123"}
 ```
 
 <HorizontalLine />
@@ -96,7 +96,7 @@ Defines a price based on the quantity purchased.
 {
   "discount": ProductDiscount,
   "final_price": Money,
-  "quantity": 987.65
+  "quantity": 123.45
 }
 ```
 
@@ -115,7 +115,7 @@ Defines the input schema for unassigning a child company from its parent company
 #### Example
 
 ```json
-{"child_company_id": 4}
+{"child_company_id": "4"}
 ```
 
 <HorizontalLine />
@@ -157,12 +157,12 @@ Contains the response to the request to unassign a child company.
 
 ```json
 {
-  "unitName": "xyz789",
-  "storefrontLabel": "abc123",
+  "unitName": "abc123",
+  "storefrontLabel": "xyz789",
   "pagePlacement": "abc123",
-  "displayNumber": 123,
+  "displayNumber": 987,
   "pageType": "abc123",
-  "unitStatus": "abc123",
+  "unitStatus": "xyz789",
   "typeId": "abc123",
   "filterRules": [FilterRuleInput]
 }
@@ -185,7 +185,7 @@ Provide either rec unit ids or labels to retrieve rec units
 
 ```json
 {
-  "unitIds": ["abc123"],
+  "unitIds": ["xyz789"],
   "labels": ["xyz789"]
 }
 ```
@@ -207,7 +207,7 @@ Modifies the specified items in the cart.
 
 ```json
 {
-  "cart_id": "xyz789",
+  "cart_id": "abc123",
   "cart_items": [CartItemUpdateInput]
 }
 ```
@@ -250,7 +250,7 @@ Defines the input schema for updating company configuration.
 #### Example
 
 ```json
-{"address_book_enabled": false, "custom_shipping_address_enabled": false}
+{"address_book_enabled": false, "custom_shipping_address_enabled": true}
 ```
 
 <HorizontalLine />
@@ -385,7 +385,7 @@ Defines updates to a `GiftRegistry` object.
   "dynamic_attributes": [
     GiftRegistryDynamicAttributeInput
   ],
-  "event_name": "abc123",
+  "event_name": "xyz789",
   "message": "abc123",
   "privacy_settings": "PRIVATE",
   "shipping_address": GiftRegistryShippingAddressInput,
@@ -412,8 +412,8 @@ Defines updates to an item in a gift registry.
 ```json
 {
   "gift_registry_item_uid": "4",
-  "note": "abc123",
-  "quantity": 987.65
+  "note": "xyz789",
+  "quantity": 123.45
 }
 ```
 
@@ -477,9 +477,9 @@ Defines updates to an existing registrant.
     GiftRegistryDynamicAttributeInput
   ],
   "email": "abc123",
-  "firstname": "abc123",
+  "firstname": "xyz789",
   "gift_registry_registrant_uid": 4,
-  "lastname": "abc123"
+  "lastname": "xyz789"
 }
 ```
 
@@ -625,13 +625,13 @@ Defines the changes to be made to an approval rule.
 
 ```json
 {
-  "applies_to": [4],
-  "approvers": [4],
+  "applies_to": ["4"],
+  "approvers": ["4"],
   "condition": CreatePurchaseOrderApprovalRuleConditionInput,
-  "description": "xyz789",
-  "name": "abc123",
+  "description": "abc123",
+  "name": "xyz789",
   "status": "ENABLED",
-  "uid": "4"
+  "uid": 4
 }
 ```
 
@@ -653,9 +653,9 @@ An input object that defines which requistion list characteristics to update.
 
 ```json
 {
-  "description": "xyz789",
+  "description": "abc123",
   "is_public": true,
-  "name": "abc123"
+  "name": "xyz789"
 }
 ```
 
@@ -680,8 +680,8 @@ Defines which items in a requisition list to update.
 {
   "entered_options": [EnteredOptionInput],
   "item_id": 4,
-  "quantity": 123.45,
-  "selected_options": ["abc123"]
+  "quantity": 987.65,
+  "selected_options": ["xyz789"]
 }
 ```
 
@@ -739,8 +739,8 @@ Contains the name and visibility of an updated wish list.
 
 ```json
 {
-  "name": "xyz789",
-  "uid": "4",
+  "name": "abc123",
+  "uid": 4,
   "visibility": "PUBLIC"
 }
 ```
@@ -763,7 +763,7 @@ Defines the input for returning matching companies the customer is assigned to.
 
 ```json
 {
-  "currentPage": 123,
+  "currentPage": 987,
   "pageSize": 987,
   "sort": [CompaniesSortInput]
 }
@@ -845,7 +845,7 @@ Defines the purchase orders to be validated.
 #### Example
 
 ```json
-{"purchase_order_uids": [4]}
+{"purchase_order_uids": ["4"]}
 ```
 
 <HorizontalLine />
@@ -952,7 +952,7 @@ Retrieves the vault configuration
 
 ```json
 {
-  "is_vault_enabled": true,
+  "is_vault_enabled": false,
   "sdk_params": [SDKParams],
   "three_ds_mode": "OFF"
 }
@@ -977,8 +977,8 @@ Vault payment inputs
 
 ```json
 {
-  "payment_source": "xyz789",
-  "payments_order_id": "xyz789",
+  "payment_source": "abc123",
+  "payments_order_id": "abc123",
   "paypal_order_id": "xyz789",
   "public_hash": "abc123"
 }
@@ -1020,7 +1020,7 @@ User view history
 ```json
 {
   "date": "2007-12-03T10:15:30Z",
-  "sku": "abc123"
+  "sku": "xyz789"
 }
 ```
 
@@ -1042,7 +1042,7 @@ User view history
 ```json
 {
   "dateTime": "2007-12-03T10:15:30Z",
-  "sku": "xyz789"
+  "sku": "abc123"
 }
 ```
 
@@ -1085,19 +1085,19 @@ An implementation for virtual product cart items.
   "customizable_options": [SelectedCustomizableOption],
   "discount": [Discount],
   "errors": [CartItemError],
-  "is_available": false,
+  "is_available": true,
   "is_free_gift": true,
   "is_salable": true,
-  "max_qty": 123.45,
-  "min_qty": 987.65,
+  "max_qty": 987.65,
+  "min_qty": 123.45,
   "nominated_source": SourceAvailability,
   "nominated_source_errors": [NominatedSourceError],
-  "not_available_message": "xyz789",
+  "not_available_message": "abc123",
   "note_from_buyer": [ItemNote],
   "note_from_seller": [ItemNote],
   "prices": CartItemPrices,
   "product": ProductInterface,
-  "quantity": 123.45,
+  "quantity": 987.65,
   "uid": "4"
 }
 ```
@@ -1162,26 +1162,26 @@ Defines a virtual product, which is a non-tangible product that does not require
 {
   "canonical_url": "xyz789",
   "categories": [CategoryInterface],
-  "country_of_manufacture": "xyz789",
+  "country_of_manufacture": "abc123",
   "crosssell_products": [ProductInterface],
   "custom_attributesV2": ProductCustomAttributes,
   "description": ComplexTextValue,
-  "gift_message_available": false,
-  "gift_wrapping_available": true,
+  "gift_message_available": true,
+  "gift_wrapping_available": false,
   "gift_wrapping_price": Money,
   "image": ProductImage,
   "is_returnable": "abc123",
-  "manufacturer": 123,
+  "manufacturer": 987,
   "max_sale_qty": 123.45,
   "media_gallery": [MediaGalleryInterface],
-  "meta_description": "abc123",
-  "meta_keyword": "abc123",
-  "meta_title": "xyz789",
+  "meta_description": "xyz789",
+  "meta_keyword": "xyz789",
+  "meta_title": "abc123",
   "min_sale_qty": 123.45,
   "name": "xyz789",
-  "new_from_date": "abc123",
+  "new_from_date": "xyz789",
   "new_to_date": "abc123",
-  "only_x_left_in_stock": 987.65,
+  "only_x_left_in_stock": 123.45,
   "options": [CustomizableOptionInterface],
   "options_container": "abc123",
   "price_range": PriceRange,
@@ -1190,19 +1190,19 @@ Defines a virtual product, which is a non-tangible product that does not require
   "quantity": 987.65,
   "rating_summary": 123.45,
   "related_products": [ProductInterface],
-  "review_count": 123,
+  "review_count": 987,
   "reviews": ProductReviews,
   "short_description": ComplexTextValue,
-  "sku": "abc123",
+  "sku": "xyz789",
   "small_image": ProductImage,
   "special_price": 987.65,
   "special_to_date": "abc123",
   "stock_status": "IN_STOCK",
-  "swatch_image": "xyz789",
+  "swatch_image": "abc123",
   "thumbnail": ProductImage,
   "uid": 4,
   "upsell_products": [ProductInterface],
-  "url_key": "xyz789"
+  "url_key": "abc123"
 }
 ```
 
@@ -1230,7 +1230,7 @@ Contains details about virtual products added to a requisition list.
   "product": ProductInterface,
   "quantity": 123.45,
   "sku": "abc123",
-  "uid": "4"
+  "uid": 4
 }
 ```
 
@@ -1258,9 +1258,9 @@ Contains a virtual product wish list item.
   "added_at": "abc123",
   "customizable_options": [SelectedCustomizableOption],
   "description": "xyz789",
-  "id": 4,
+  "id": "4",
   "product": ProductInterface,
-  "quantity": 987.65
+  "quantity": 123.45
 }
 ```
 
@@ -1327,11 +1327,11 @@ Contains a customer wish list.
 
 ```json
 {
-  "id": 4,
-  "items_count": 987,
+  "id": "4",
+  "items_count": 123,
   "items_v2": WishlistItems,
   "name": "abc123",
-  "sharing_code": "xyz789",
+  "sharing_code": "abc123",
   "updated_at": "abc123",
   "visibility": "PUBLIC"
 }
@@ -1357,8 +1357,8 @@ Contains details about errors encountered when a customer added wish list items 
 ```json
 {
   "code": "PRODUCT_NOT_FOUND",
-  "message": "abc123",
-  "wishlistId": "4",
+  "message": "xyz789",
+  "wishlistId": 4,
   "wishlistItemId": 4
 }
 ```
@@ -1430,7 +1430,7 @@ Defines the items to add to a wish list.
   "entered_options": [EnteredOptionInput],
   "parent_sku": "xyz789",
   "quantity": 123.45,
-  "selected_options": ["4"],
+  "selected_options": [4],
   "sku": "abc123"
 }
 ```
@@ -1468,12 +1468,12 @@ The interface for wish list items.
 
 ```json
 {
-  "added_at": "abc123",
+  "added_at": "xyz789",
   "customizable_options": [SelectedCustomizableOption],
-  "description": "xyz789",
+  "description": "abc123",
   "id": "4",
   "product": ProductInterface,
-  "quantity": 987.65
+  "quantity": 123.45
 }
 ```
 
@@ -1516,11 +1516,11 @@ Defines updates to items in a wish list.
 
 ```json
 {
-  "description": "abc123",
+  "description": "xyz789",
   "entered_options": [EnteredOptionInput],
-  "quantity": 123.45,
-  "selected_options": ["4"],
-  "wishlist_item_id": "4"
+  "quantity": 987.65,
+  "selected_options": [4],
+  "wishlist_item_id": 4
 }
 ```
 
