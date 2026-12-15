@@ -1,8 +1,10 @@
 ---
 title: Order mutations
-description: With the exception of the reorderItems mutation, the Orders mutations create and manage returns (RMAs). Use the requestReturn mutation to initiate an RMA....
+description: Use order mutations to cancel orders, reorder items, and create and manage returns.
 ---
 
 # Orders mutations
 
-With the exception of the [`reorderItems` mutation](reorder-items.md), the Orders mutations create and manage returns (RMAs). Use the [`requestReturn` mutation](request-return.md) to initiate an RMA. You can subsequently add or remove shipment tracking information or add a comment to the RMA.
+Order mutations support cancellation, reordering and returns. Use [`cancelOrder`](cancel-order.md) for the existing whole-order cancellation workflow. In Adobe Commerce as a Cloud Service only, [`cancelOrderItems`](cancel-order-items.md) cancels selected eligible parent-item quantities.
+
+The [`reorderItems` mutation](reorder-items.md) adds items from an earlier order to a cart. Use [`requestReturn`](request-return.md) to initiate a return (RMA). You can subsequently add or remove shipment tracking information or add a comment to the RMA.

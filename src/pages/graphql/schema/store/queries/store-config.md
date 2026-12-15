@@ -351,6 +351,8 @@ The following query returns enumeration values that indicate the store's fixed p
 
 The following query returns the store's order cancellation settings, indicating if it is enabled and the available cancellation reasons.
 
+In **Adobe Commerce as a Cloud Service only**, [`cancelOrderItems`](../../orders/mutations/cancel-order-items.md) also uses these settings. Cancellation must be enabled for the **order's store**, not merely the store currently being browsed. Selective cancellation reasons are optional per parent; a supplied reason must match a configured description after trimming. Omission or null adds no reason entry. These rules do not change the existing whole-order `cancelOrder` contract.
+
 **Request:**
 
 ```graphql

@@ -1,6 +1,6 @@
 ---
 title: OrderItemInterface attributes and implementations
-description: OrderItemInterface provides details about items in a customer's order history. It has the following implementations:
+description: Query a customer's order items and, in Adobe Commerce as a Cloud Service, their cancellation availability.
 ---
 
 # OrderItemInterface attributes and implementations
@@ -19,6 +19,93 @@ The `OrderItemInterface` reference provides detailed information about the types
 * [Adobe Commerce as a Cloud Service](/reference/graphql/saas/types-k-p.md#orderiteminterface)
 
 * [On-Premises/Cloud](/reference/graphql/latest/types-k-p.md#orderiteminterface)
+
+## Cancellation availability
+
+In **Adobe Commerce as a Cloud Service only**, `OrderItemInterface.cancellation: OrderItemCancellation!` reports whether an authenticated customer can cancel a parent item using [`cancelOrderItems`](../mutations/cancel-order-items.md). It does not enable cancellation for guests or other customers' orders. The order's store must enable `sales/cancellation/enabled`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `is_available` | `Boolean!` | Whether the parent has an eligible native remainder, including omission-only cancellation. |
+| `quantity_maximum` | `Float!` | Greatest valid explicit parent delta, not necessarily the full native remainder. |
+| `quantity_increment` | `Float` | Smallest valid explicit parent increment; `null` if no explicit delta is available. |
+| `unavailable_reason` | `OrderItemCancellationUnavailableReason` | Stable unavailability code; `null` when available. |
+
+Unavailable reasons are `AUTHENTICATION_REQUIRED`, `CANCELLATION_DISABLED`, `ORDER_NOT_CANCELABLE`, `UNSUPPORTED_ITEM`, `ALREADY_CANCELED`, `NO_CANCELABLE_QUANTITY` and `UNREPRESENTABLE_QUANTITY`. An unavailable item reports maximum `0` and increment `null`. `UNSUPPORTED_ITEM` includes dependent children and unsupported split billing/shipping roles.
+
+**Request:**
+
+```graphql
+{
+  customer {
+    orders {
+      items {
+        id
+        items {
+          id
+          cancellation {
+            is_available
+            quantity_maximum
+            quantity_increment
+            unavailable_reason
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+The following illustrative response shows an omission-only bundle remainder, an item that permits explicit whole-unit deltas, and a previously canceled item:
+
+```json
+{
+  "data": {
+    "customer": {
+      "orders": {
+        "items": [
+          {
+            "id": "NDI=",
+            "items": [
+              {
+                "id": "MTIz",
+                "cancellation": {
+                  "is_available": true,
+                  "quantity_maximum": 0,
+                  "quantity_increment": null,
+                  "unavailable_reason": null
+                }
+              },
+              {
+                "id": "NDU2",
+                "cancellation": {
+                  "is_available": true,
+                  "quantity_maximum": 3,
+                  "quantity_increment": 1,
+                  "unavailable_reason": null
+                }
+              },
+              {
+                "id": "Nzg5",
+                "cancellation": {
+                  "is_available": false,
+                  "quantity_maximum": 0,
+                  "quantity_increment": null,
+                  "unavailable_reason": "ALREADY_CANCELED"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+Item `MTIz` is available only for an omitted or null `quantity_to_cancel`; zero is not a valid explicit delta. Native component remainders can be cancelable even when they cannot form another proportional parent increment.
+
+Availability is read-only and reflects the queried snapshot. It can change before the mutation and does not guarantee that a combined batch will succeed. Both uninvoiced and unshipped quantities are required; partially fulfilled lines can retain a remainder. See [fulfillment and composites](../mutations/cancel-order-items.md#fulfillment-and-composite-products).
 
 ## Example usage
 
