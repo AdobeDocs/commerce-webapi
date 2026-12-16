@@ -223,6 +223,36 @@ The following query returns information about the store's customer configuration
 }
 ```
 
+### Query a store's wish list out-of-stock configuration
+
+<Fragment src="/_includes/saas-only.md"/>
+
+The following query returns the value of the **Allow Out-of-Stock Products in Wish Lists** field (**Stores** > **Settings** > **Configuration** > **Customers** > **Wish List** > **General Options**).
+
+The `wishlist_out_of_stock_add_to_wishlist_allowed` field returns `true` when shoppers can add out-of-stock products to wish lists. This setting applies to wish list behavior only. It does not change catalog visibility or product salability.
+
+**Request:**
+
+```graphql
+{
+  storeConfig {
+    wishlist_out_of_stock_add_to_wishlist_allowed
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "storeConfig": {
+      "wishlist_out_of_stock_add_to_wishlist_allowed": true
+    }
+  }
+}
+```
+
 ### Query a store's persistent cart and account sharing configuration
 
 <Fragment src="/_includes/saas-only.md"/>
