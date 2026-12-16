@@ -72,3 +72,4 @@ mutation {
 ## Related topics
 
  * [order cancellation](../../store/queries/store-config.md#query-a-stores-order-cancellation-configuration) configuration example on `storeConfig` page.
+ * [`cancelOrderItems`](cancel-order-items.md), available only in Adobe Commerce as a Cloud Service, cancels selected eligible quantities. It is not this mutation's whole-order cancellation/refund workflow.
