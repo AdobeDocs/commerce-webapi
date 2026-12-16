@@ -16,6 +16,7 @@ Review the following topics to learn more about REST APIs available only on Adob
 - [Custom regions](custom-regions/index.md)
 - [Customer comparison lists](customer-compare-lists/index.md)
 - [Customer wish lists](customer-wishlists/index.md)
+- [Deferred invoice payment](deferred-invoice-payment/index.md)
 - [Gift card accounts](gift-card-accounts/index.md)
 - [Inventory source nomination](inventory-source-nomination/index.md)
 - [Login as Customer](login-as-customer/index.md)
