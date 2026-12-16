@@ -163,6 +163,7 @@
         - [Custom regions](/rest/saas-integrations/custom-regions/index.md)
         - [Customer comparison lists](/rest/saas-integrations/customer-compare-lists/index.md)
         - [Customer wish lists](/rest/saas-integrations/customer-wishlists/index.md)
+        - [Deferred invoice payment](/rest/saas-integrations/deferred-invoice-payment/index.md)
         - [Gift card accounts](/rest/saas-integrations/gift-card-accounts/index.md)
         - [Inventory source nomination](/rest/saas-integrations/inventory-source-nomination/index.md)
         - [Login as Customer](/rest/saas-integrations/login-as-customer/index.md)
