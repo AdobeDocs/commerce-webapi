@@ -11,7 +11,7 @@ description: Cancel selected eligible order-item quantities for an authenticated
 
 The `cancelOrderItems` mutation cancels eligible quantities of selected parent items on an authenticated customer's own order. It applies only to Adobe Commerce as a Cloud Service, not Adobe Commerce on-premises or on cloud infrastructure.
 
-The merchant must enable `sales/cancellation/enabled` for the **order's store**. Guests, email-based ownership and another customer's orders are not supported. Use the encoded `CustomerOrder.id` and parent `OrderItemInterface.id` returned by GraphQL, not an order increment number or REST numeric entity IDs.
+The merchant must set **Order cancellation through GraphQL** to **Yes** under **Stores** > Settings > **Configuration** > **Sales** > **Sales** > **Order cancellation** in the Admin (`sales/cancellation/enabled`) for the **order's store**. Guests, email-based ownership and another customer's orders are not supported. Use the encoded `CustomerOrder.id` and parent `OrderItemInterface.id` returned by GraphQL, not an order increment number or REST numeric entity IDs.
 
 This mutation is separate from the existing whole-order [`cancelOrder`](cancel-order.md) cancellation/refund workflow. It does not orchestrate refunds, create credit memos, adjust partial payment authorizations, or add storefront controls or drop-ins. Merchant integrations use the [selected-item REST endpoint](/rest/saas-integrations/order-management/index.md#cancel-selected-order-items), which has different identifiers, null handling, response fields and terminal behavior.
 
