@@ -142,6 +142,18 @@ Equivalent existing `Pending` invoices can also qualify for external receipt rec
 
 External receipt recording rejects duplicate settlement and ineligible invoices, including paid, canceled, zero-value, and over-balance invoices. This protection does not make the capture endpoint universally idempotent or change the existing behavior of repeated provider capture requests. A failed provider capture never falls back to external receipt recording.
 
+The order must be in the `new` or `processing` state; orders on hold or in payment review cannot record external receipts. Receipt recording also rejects payments flagged as transaction pending or fraud detected, and invoices that already have a transaction ID. Resolve these order or payment conditions before attempting receipt recording; the other invoice and balance eligibility checks still apply.
+
+### Verify settlement
+
+After settlement, retrieve the invoice again with `GET /V1/invoices/{invoiceId}` and confirm that its `state` is `2` (`Paid`). Retrieve the order using the original order ID:
+
+```http
+GET /V1/orders/{orderId}
+```
+
+Check the order's `total_paid` and `total_due` to confirm that the settled invoice amount is reflected in the paid total and remaining balance. Check `base_total_paid` and `base_total_due` for the corresponding amounts in the base currency. If other amounts remain unpaid, the order can still have a positive balance even though this invoice is `Paid`.
+
 For orders split into multiple invoices, record each external receipt separately after collecting that invoice's full amount. A `Paid` invoice does not imply that the order is `Complete`; for example, an unshipped physical order remains `Processing`.
 
 ## Admin workflow boundaries
