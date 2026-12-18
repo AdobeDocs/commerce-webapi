@@ -2,8 +2,19 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Fri Dec 11 17:10:30 2026
+updated: Fri Dec 18 15:05:53 2026
 entries:
+- description: Updated the [REST](https://developer.adobe.com/commerce/webapi/reference/rest/saas)
+    and [GraphQL](https://developer.adobe.com/commerce/webapi/reference/graphql/saas/)
+    schemas for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: major-update
+  date: '2026-12-14'
+  link: https://github.com/AdobeDocs/commerce-webapi/pull/668
+  merge_commit: 37631257317f9cabc7cea3e369880cfbc014c2a2
+  contributor: jhadobe
+  labels:
+  - major-update
 - description: "- Added the following REST enhancements for Adobe Commerce as a Cloud
     Service: [Customer comparison lists](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-compare-lists/),
     [PDF email attachments](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/#attach-files-to-an-email),
