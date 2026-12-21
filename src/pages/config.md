@@ -375,6 +375,7 @@
                 - [addReturnComment](/graphql/schema/orders/mutations/add-return-comment.md)
                 - [addReturnTracking](/graphql/schema/orders/mutations/add-return-tracking.md)
                 - [cancelOrder](/graphql/schema/orders/mutations/cancel-order.md)
+                - [cancelOrderItems](/graphql/schema/orders/mutations/cancel-order-items.md)
                 - [confirmCancelOrder](/graphql/schema/orders/mutations/confirm-cancel-order.md)
                 - [confirmReturn](/graphql/schema/orders/mutations/confirm-return.md)
                 - [removeReturnTracking](/graphql/schema/orders/mutations/remove-return-tracking.md)
