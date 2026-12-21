@@ -14,6 +14,8 @@ Use the [`customer` query](../../customer/queries/customer.md) to return a list 
 
 This mutation requires a valid [customer authentication token](../../customer/mutations/generate-token.md).
 
+For Adobe Commerce as a Cloud Service, if a product being moved is out of stock, the destination wish list behavior follows `wishlist_out_of_stock_add_to_wishlist_allowed` from the [`storeConfig` query](../../store/queries/store-config.md).
+
 ## Syntax
 
 ```graphql

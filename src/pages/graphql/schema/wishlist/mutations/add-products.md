@@ -19,6 +19,8 @@ This mutation requires a valid [customer authentication token](../../customer/mu
 
 To determine whether wish lists are enabled, specify the `magento_wishlist_general_is_enabled` attribute in the [`storeConfig` query](../../store/queries/store-config.md).
 
+For Adobe Commerce as a Cloud Service, use `wishlist_out_of_stock_add_to_wishlist_allowed` in the [`storeConfig` query](../../store/queries/store-config.md) to determine whether out-of-stock products can be added to wish lists. If this value is `false`, adding an out-of-stock product returns a user error.
+
 ## Syntax
 
 ```graphql
