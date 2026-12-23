@@ -69,3 +69,7 @@ The `guestOrderByToken` reference provides detailed information about the types 
   }
 }
 ```
+
+## Order status code
+
+<Fragment src="/_includes/graphql/order-status-code.md"/>
